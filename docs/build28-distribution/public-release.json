@@ -1,0 +1,23 @@
+{
+  "id": 446611338,
+  "tag_name": "v0.7.0-qa.28",
+  "html_url": "https://github.com/Wumbologist-1/recall-android-releases/releases/tag/v0.7.0-qa.28",
+  "draft": false,
+  "prerelease": true,
+  "assets": [
+    {
+      "id": 753461667,
+      "name": "recall-0.7.0-convergence-build28-16da371-qa-arm64-x86_64.apk",
+      "size": 567031149,
+      "digest": "sha256:9b3ed65104d084dd5a557cf7fdba1fd7a0f483b9d9e187438fcf1e2fe525482b",
+      "browser_download_url": "https://github.com/Wumbologist-1/recall-android-releases/releases/download/v0.7.0-qa.28/recall-0.7.0-convergence-build28-16da371-qa-arm64-x86_64.apk"
+    },
+    {
+      "id": 753461669,
+      "name": "SHA256SUMS-build28.txt",
+      "size": 128,
+      "digest": "sha256:c1d12e0b75f833120b02bf3688b838a633e3fa08a73eaf05c01d9f4294211e08",
+      "browser_download_url": "https://github.com/Wumbologist-1/recall-android-releases/releases/download/v0.7.0-qa.28/SHA256SUMS-build28.txt"
+    }
+  ]
+}

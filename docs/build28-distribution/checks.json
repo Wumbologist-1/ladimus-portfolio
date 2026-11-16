@@ -1,0 +1,11 @@
+{
+  "typecheck": "PASS",
+  "releasePolicyTests": 104,
+  "androidRebuilt": false,
+  "eslint": "PASS",
+  "browserVisualQA": "Not performed in this distribution task",
+  "productionBuild": "PASS",
+  "physicalAcceptance": "PENDING",
+  "failed": 0,
+  "historicalBuild27PolicyUnchanged": true
+}
