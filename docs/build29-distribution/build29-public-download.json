@@ -1,0 +1,16 @@
+{
+  "url": "https://github.com/Wumbologist-1/recall-android-releases/releases/download/v0.7.0-qa.29/recall-0.7.0-continuum-build29-6c24340-qa-arm64-x86_64.apk",
+  "access": "public",
+  "anonymous": true,
+  "authenticationHeaders": false,
+  "cookies": false,
+  "status": 200,
+  "bytes": 567076065,
+  "sha256": "8895486f29e1aade1a6ef18948e86f5d05bf404434ea2f3a226f58af33e3b69c",
+  "checkedAt": "2026-11-22T05:19:05.132438+00:00",
+  "elapsedSeconds": 295.53,
+  "requests": 1,
+  "completePayloadVerified": true,
+  "apkSavedAgain": false,
+  "method": "Full anonymous streaming SHA256; no duplicate APK retained"
+}

@@ -108,7 +108,7 @@ test('the gallery exposes six readable originals and identifies the synthetic st
  for(const screen of recallScreens.slice(1)){assert.ok(html.includes(recallScreenPath(screen.file)));assert.ok(html.includes(`id="screen-${screen.id}"`));}
  assert.ok(!html.includes('original-memory-qa.png'));
 });
-test('the EIDOLON page separates engineering progress, unavailable RC23 and legacy evidence',()=>{
+test('the Recall page separates current Continuum QA, historical milestones and legacy evidence',()=>{
  const {RecallVisual,RecallGallery}=load('src/features/recall/recall-visual.tsx',{'next/image':{default:photo},'./screens':{recallScreens,recallScreenPath}});
  const {RecallDownload}=load('src/features/recall/recall-download.tsx',{'./release':{recallRelease,recallDownload,recallFileSize,recallReleasePresentation}});
  const founder=load('src/features/recall/founder-access.tsx',{'./founder-release':load('src/features/recall/founder-release.ts')});
@@ -116,9 +116,15 @@ test('the EIDOLON page separates engineering progress, unavailable RC23 and lega
  const platinumUi=load('src/features/recall/platinum-access.tsx',{'./platinum-release':platinum,'./release':{recallFileSize}});
  const convergence=load('src/features/recall/convergence-release.ts',{'./release':{recallDownload}});
  const convergenceUi=load('src/features/recall/convergence-access.tsx',{'./convergence-release':convergence,'./platinum-release':platinum,'./release':{recallFileSize}});
- const {default:Page}=load('src/app/projects/recall/page.tsx',{'@/features/recall/convergence-access':convergenceUi,'@/features/recall/convergence-release':convergence,'@/features/recall/platinum-access':platinumUi,'@/features/recall/platinum-release':platinum,'@/features/recall/founder-access':founder,'next/image':{default:photo},'@/components/ui/section':{Section:({children,...props})=>React.createElement('section',props,children)},'@/components/ui/action-link':{ActionLink:({href,children})=>React.createElement('a',{href},children)},'@/features/recall/recall-visual':{RecallVisual,RecallGallery},'@/features/recall/recall-download':{RecallDownload},'@/features/recall/screens':{recallScreens,recallScreenPath},'@/features/recall/release':{recallRelease,recallReleasePresentation},'@/features/recall/eidolon':{eidolonRelease,eidolonCheckpoint},'@/features/recall/vault-studio':{VaultStudio:()=>React.createElement('div',null,'Four artwork environments')},'@/config/site':load('src/config/site.ts')});
+ const continuum=load('src/features/recall/continuum-release.ts',{'./release':{recallDownload}});
+ const continuumUi=load('src/features/recall/continuum-access.tsx',{'./continuum-release':continuum,'./platinum-release':platinum,'./release':{recallFileSize}});
+ const {default:Page}=load('src/app/projects/recall/page.tsx',{'@/features/recall/continuum-access':continuumUi,'@/features/recall/continuum-release':continuum,'@/features/recall/convergence-access':convergenceUi,'@/features/recall/convergence-release':convergence,'@/features/recall/platinum-access':platinumUi,'@/features/recall/platinum-release':platinum,'@/features/recall/founder-access':founder,'next/image':{default:photo},'@/components/ui/section':{Section:({children,...props})=>React.createElement('section',props,children)},'@/components/ui/action-link':{ActionLink:({href,children})=>React.createElement('a',{href},children)},'@/features/recall/recall-visual':{RecallVisual,RecallGallery},'@/features/recall/recall-download':{RecallDownload},'@/features/recall/screens':{recallScreens,recallScreenPath},'@/features/recall/release':{recallRelease,recallReleasePresentation},'@/features/recall/eidolon':{eidolonRelease,eidolonCheckpoint},'@/features/recall/vault-studio':{VaultStudio:()=>React.createElement('div',null,'Four artwork environments')},'@/config/site':load('src/config/site.ts')});
  const html=renderToStaticMarkup(React.createElement(Page));
- for(const phrase of ['PROJECT EIDOLON','Source Review','186','does not rerun Android qualification','Unsupported OpenSSL 3.3.2','permanently','Legacy v0.6 experimental QA','no public download','Do not store personal','historical build 10','Unified Search now brings saved notes','Advanced natural conversational synthesis and image chat remain disabled in Build 28'])assert.ok(html.includes(phrase),phrase);
+ for(const phrase of ['PROJECT CONTINUUM','Source Review','207','does not rerun Android qualification','Unsupported OpenSSL 3.3.2','permanently','Legacy v0.6 experimental QA','no public download','Do not store personal','historical build 10','Unified Search now brings saved notes','Advanced natural conversational synthesis and image chat remain disabled in Build 29'])assert.ok(html.includes(phrase),phrase);
+ assert.ok(html.indexOf(continuum.continuumUrl)<html.indexOf(convergence.convergenceUrl));
+ assert.ok(html.includes('Project Continuum · Build 29 · Android QA Preview'));
+ assert.ok(html.includes('Historical Build 28 · rollback/reference artifact'));
+ assert.ok(html.includes('does not make downgrading an updated encrypted vault safe'));
  assert.ok(!html.includes('biometric app lock are not available'));
  assert.ok(!html.includes('65 passing host tests'));
 });
