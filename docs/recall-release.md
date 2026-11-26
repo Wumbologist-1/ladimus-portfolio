@@ -1,3 +1,11 @@
+# Current distribution: Build 30 public beta
+
+Directive015 explicitly authorizes the exact Build30 public Android beta while physical GateB remains pending. See [Build30 release policy and qualification](recall-build30-distribution.md) and [current checkpoint](engineering/CURRENT-CHECKPOINT.md). beta-release.ts is the current identity-bound wrapper; historical records below remain truthful to their original scope. Generic beta approval flags mean the distribution gates required by D015, not a physical GateB pass. Missing identity, signer, hosting, full anonymous checksum or authorization fails closed.
+
+The sections below document historical QA distribution; their earlier publication restrictions and future-release wording do not supersede D015’s exact authorization.
+
+---
+
 # Recall public QA distribution
 
 Founder authorization: Project Luminance v0.6, 2026-10-30. Public experimental synthetic-data-only QA distribution and portfolio production deployment are authorized. This supersedes the earlier review-only handoff. It does not grant beta/production security approval.

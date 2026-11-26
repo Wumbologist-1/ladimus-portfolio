@@ -1,134 +1,752 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Section } from "@/components/ui/section";
-import { ActionLink } from "@/components/ui/action-link";
-import { RecallGallery } from "@/features/recall/recall-visual";
-import { RecallDownload } from "@/features/recall/recall-download";
-import { VaultStudio } from "@/features/recall/vault-studio";
-import { ContinuumAccess, ContinuumInstallation } from "@/features/recall/continuum-access";
-import { convergenceRelease, convergenceDownload } from "@/features/recall/convergence-release";
+import { BetaThemes } from "@/features/recall/beta-themes";
+import { BetaFeedback } from "@/features/recall/beta-feedback";
+import {
+  betaDownload,
+  betaIdentity,
+  betaCertificate,
+  betaTag,
+  betaSource,
+  betaEvidence,
+} from "@/features/recall/beta-release";
 import { continuumDownload } from "@/features/recall/continuum-release";
-import { platinumRelease, platinumDownload } from "@/features/recall/platinum-release";
-import { FounderAccess, FounderInstallation } from "@/features/recall/founder-access";
-import { eidolonRelease, eidolonCheckpoint } from "@/features/recall/eidolon";
-import { site, profile } from "@/config/site";
-import styles from "@/features/recall/eidolon.module.css";
-
-const title = "Recall v0.7 — Project Continuum · Build 29 Android QA Preview";
-const description = "Your private second memory. Explore Recall’s local image understanding and four Vault Studio environments. Project Continuum Build 29 is an unannounced public Android QA preview. Software Gate A is GREEN; founder Z Fold 7 hardware acceptance remains pending.";
+import {
+  platinumModelRelease,
+  platinumModelNotices,
+  platinumModelLicense,
+} from "@/features/recall/platinum-release";
+import styles from "@/features/recall/beta.module.css";
+const title = "Recall by Ladimus — Public Android Beta";
+const description =
+  "Some things are too important to forget. Your private second memory for notes, photos, screenshots and links. Explore Build 30, intelligent Search and optional on-device AI. Download the Android beta.";
 export const metadata: Metadata = {
-  title, description, metadataBase: new URL("https://ladimus-portfolio.vercel.app"),
+  title,
+  description,
+  metadataBase: new URL("https://ladimus-portfolio.vercel.app"),
   alternates: { canonical: "/projects/recall" },
-  openGraph: { title: `${title} | ${site.name}`, description, type: "website", siteName: site.name, url: "/projects/recall", images: [{url: "/images/recall/eidolon/core.webp", width: 1024, height: 1536, alt: "Original Ladimus Core artwork. Project EIDOLON design representation, not an app screenshot."}] },
-  twitter: {card: "summary", title, description, images: ["/images/recall/eidolon/core.webp"]},
+  icons: {
+    icon: "/images/recall/beta/icon.png",
+    apple: "/images/recall/beta/icon.png",
+  },
+  openGraph: {
+    title,
+    description,
+    type: "website",
+    url: "/projects/recall",
+    images: [
+      {
+        url: "/images/recall/beta/social.png",
+        width: 1200,
+        height: 630,
+        alt: "Official Recall public beta icon and authentic synthetic Build 30 Home in a decorative composition.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/images/recall/beta/social.png"],
+  },
 };
-
-const engineering = [
-  {number: "01", title: "A native path from pixels to meaning.", text: "React Native and TypeScript reach a serialized Android inference worker through Kotlin, Messenger and C++ / JNI. llama.cpp runs Qwen models locally. Work crosses a lifecycle boundary, not a cloud endpoint.", detail: "Separate inference process · cancellation · native buffer ownership · restart handling. Crash isolation does not make the worker a security sandbox."},
-  {number: "02", title: "Different indexes. Clear responsibilities.", text: "SQLite FTS5 handles words. BGE embeddings complement lexical text retrieval. EmbeddingGemma supplies distinct shared text/image vectors for explicit visual search. Pixel ranking does not accept captions as visual evidence.", detail: "Encrypted derived vectors · revision-aware invalidation · source-linked results. Unified Search combines source-linked candidates; pixel similarity remains uncertain."},
-  {number: "03", title: "Originals first. Interpretations second.", text: "SQLCipher stores original images and derived records locally. Reviewed descriptions remain linked to their source. Conditional writes and migration checks protect against publishing results for stale or deleted records.", detail: "Android Keystore integration · optional authentication-bound key access · encrypted search metadata. Production security qualification is incomplete."},
-  {number: "04", title: "The lifecycle is part of the product.", text: "Signed QA upgrades preserve installation identity. Cancellation, background cleanup, model release and core fallback are exercised alongside the interface. Optional model packs are pinned and verified before loading.", detail: "Both native ABIs built and inspected · 16 KiB alignment checked · repeatable emulator acceptance. Physical ARM64 execution remains a separate gate."},
+const chapters = [
+  [
+    "The foundation",
+    "First, a place to keep it.",
+    "Local notes and links, protected storage and a way back to what mattered. The first encrypted memory experience.",
+  ],
+  [
+    "Teaching Recall to read",
+    "Screenshots became searchable.",
+    "OCR brought the words inside images into retrieval. A saved screen could become something you could find again.",
+  ],
+  [
+    "Teaching Recall to understand",
+    "Beyond the exact words.",
+    "Local AI and source-grounded retrieval added meaning, with encrypted derived indexes and links back to the evidence.",
+  ],
+  [
+    "Project Eidolon",
+    "From words to the image itself.",
+    "Visual understanding and independent pixel search arrived alongside original-source preservation and evolving theme personalization.",
+  ],
+  [
+    "Platinum Ascension · Build 27",
+    "More intelligence. Your choice.",
+    "Verified optional model packs could be downloaded, installed and activated inside Recall.",
+  ],
+  [
+    "Project Convergence · Build 28",
+    "One place to Search.",
+    "Find and Ask became unified Search. Automatic Vision gained a review experience: approve, edit or reject.",
+  ],
+  [
+    "Project Continuum · Build 29",
+    "Work that can find its way back.",
+    "Recoverable analysis and optional, scoped background completion made Android’s interruptions part of the design.",
+  ],
+  [
+    "First Impression · Build 30",
+    "A more welcoming memory.",
+    "Compact Home, meaningful previews, simpler Settings, refined accessibility and the official Emerald Memory Vault icon.",
+  ],
+  [
+    "Public beta · Now open",
+    "The next chapter includes you.",
+    "Recall opens to its first public beta audience. Try it, tell us what works and help shape what comes next.",
+  ],
 ];
-
+function Phone({
+  file,
+  alt,
+  hero = false,
+}: {
+  file: string;
+  alt: string;
+  hero?: boolean;
+}) {
+  return (
+    <div className={styles.phone}>
+      <Image
+        src={`/images/recall/beta/${file}.webp`}
+        width={720}
+        height={1600}
+        alt={alt}
+        sizes="(max-width: 600px) 76vw, (max-width: 1000px) 300px, 330px"
+        preload={hero}
+      />
+    </div>
+  );
+}
 export default function RecallPage() {
-  const download = continuumDownload();
-  const referenceDownload = convergenceDownload();
-  const archivedDownload = platinumDownload();
-  return <div className={styles.page}>
-    <Section aria-labelledby="recall-title" className={styles.hero}>
-      <a className={styles.back} href="/work">← All work</a>
-      <div className={styles.heroGrid}>
-        <div className={styles.heroCopy}>
-          <p className={styles.eyebrow}><span className={styles.statusDot} />PROJECT CONTINUUM · BUILD 29 QA</p>
-          <h1 id="recall-title">Recall<span>.</span></h1>
-          <p className={styles.byline}>YOUR PRIVATE SECOND MEMORY.</p>
-          <h2 className={styles.heroStatement}>Now it can see<br />what you remember.</h2>
-          <p className={styles.intro}>An offline-first Android home for notes, links and images. Encrypted originals, local text recognition and on-device AI help you find your way back.</p>
-          <p className={styles.tagline}>Keep what matters. Find it when it matters.</p>
-          <div className={styles.actions}>{download ? <a className={styles.founderButton} href={download} aria-describedby="hero-qa-warning">Download Recall for Android <span aria-hidden="true">↗</span></a> : <ActionLink href="#release-status" variant="primary">Build 29 download status</ActionLink>}<ActionLink href="#vision">Explore Recall Vision</ActionLink></div><p id="hero-qa-warning" className={styles.small}>Project Continuum · Build 29 · Android QA Preview. Founder Z Fold 7 hardware acceptance is pending. Upgrade in place; do not uninstall or clear app data.</p>
-          <a className={styles.statusLink} href="#release-status">Build 29 · Unannounced Public QA Preview · Hardware acceptance pending <span aria-hidden="true">↓</span></a>
+  const download = betaDownload(),
+    historical = continuumDownload();
+  return (
+    <div className={styles.page}>
+      <Section aria-labelledby="recall-title" className={styles.hero}>
+        <a className={styles.back} href="/work">
+          All work
+        </a>
+        <div className={styles.heroGrid}>
+          <div className={styles.heroCopy}>
+            <div className={styles.brand}>
+              <Image
+                src="/images/recall/beta/icon.png"
+                width={68}
+                height={68}
+                alt="Official Recall Emerald Memory Vault app icon"
+                preload
+              />
+              <span>
+                RECALL <small>BY LADIMUS</small>
+              </span>
+            </div>
+            <p className={styles.eyebrow}>
+              <span className={styles.dot} />
+              RECALL BY LADIMUS · PUBLIC BETA
+            </p>
+            <h1 id="recall-title">
+              Some things are too important <em>to forget.</em>
+            </h1>
+            <p className={styles.intro}>
+              Your private second memory. Save notes, photos, screenshots and
+              links, then find what matters with intelligent Search and
+              on-device AI.
+            </p>
+            <div className={styles.actions}>
+              {download ? (
+                <a
+                  className={styles.primary}
+                  href={download}
+                  aria-describedby="beta-summary"
+                >
+                  Download Recall Beta for Android
+                </a>
+              ) : (
+                <a className={styles.secondary} href="#beta">
+                  Download verification pending
+                </a>
+              )}
+              <a className={styles.textLink} href="#inside">
+                Explore What’s Inside
+              </a>
+            </div>
+            <p id="beta-summary" className={styles.caption}>
+              Build 30 · Android 7.0+ · ARM64 / x86_64 · 568.3 MB APK
+              <br />
+              Early access is here. Help shape the next chapter of Recall.
+            </p>
+            <a className={styles.textLink} href="#android-installation">
+              Installation &amp; beta limitations
+            </a>
+          </div>
+          <figure className={styles.heroVisual}>
+            <span className={styles.orbit} aria-hidden="true" />
+            <Phone
+              file="home-core"
+              hero
+              alt="Actual Build 30 Home with Search, ticket thumbnails, contextual previews, a link and a note. Synthetic QA fixture."
+            />
+            <figcaption className={styles.caption}>
+              Build 30 Home · Synthetic fixture render
+              <br />
+              Real interface. No personal memories.
+            </figcaption>
+          </figure>
         </div>
-        <figure className={styles.heroScene}>
-          <Image className={styles.sceneArt} src="/images/recall/eidolon/core.webp" alt="" fill sizes="(max-width: 767px) 100vw, 50vw" />
-          <div className={styles.sceneHeading}><span>MEMORY, WITH ANOTHER DIMENSION.</span><span aria-hidden="true">◈</span></div>
-          <div className={styles.phone}><Image src="/images/recall/eidolon/vision-build10.jpg" width={413} height={946} sizes="(max-width: 767px) 64vw, 266px" alt="Historical build 10 Android capture: synthetic child in a yellow raincoat beside a red bicycle, preserved original and reviewed version 2 description." preload /></div>
-          <figcaption>Authentic Android capture · historical build 10<br />Synthetic fixture · reviewed/edited description<br /><span>Artwork framing is a portfolio composition, not Build 29 UI.</span></figcaption>
-        </figure>
-      </div>
-      <div className={styles.heroRail}><p><strong>On-device.</strong> Models stay local.</p><p><strong>Source-linked.</strong> Originals stay close.</p><p><strong>In development.</strong> Evidence before release.</p></div>
-    </Section>
-
-    <nav className={styles.chapterNav} aria-label="Explore Recall"><a href="#vision">01 / Vision</a><a href="#pixel-search">02 / Discovery</a><a href="#vault-studio">03 / Atmosphere</a><a href="#engineering">04 / Engineering</a><a href="#release-status">05 / Release status</a></nav>
-
-    <Section aria-labelledby="save-title" className={styles.saveSection}>
-      <div className={styles.editorial}><div><p className={styles.eyebrow}>THE HABIT / SAVE WHAT MATTERS</p><h2 id="save-title">A thought. A place.<br />Something you saw.</h2></div><div><p className={styles.lead}>Good information shouldn’t disappear into a camera roll.</p><p>Keep a note, a useful link, a screenshot or a supported photograph. Preserve the encrypted original now; choose how to understand it later.</p><ul className={styles.inlineList}><li>Notes & links</li><li>PNG & JPEG originals</li><li>Offline Latin OCR</li></ul></div></div>
-      <ol className={styles.memoryLine}><li><span>01</span><strong>Keep it.</strong><p>Save deliberately to your local vault.</p></li><li><span>02</span><strong>Make it discoverable.</strong><p>Words, semantic text and optional image pixels.</p></li><li><span>03</span><strong>Come back to it.</strong><p>Open what you actually preserved.</p></li></ol>
-    </Section>
-
-    <Section id="vision" aria-labelledby="vision-title" className={styles.visionSection}>
-      <div className={styles.sectionHead}><p className={styles.eyebrow}>01 / RECALL VISION · OPTIONAL QWEN3-VL PACK</p><h2 id="vision-title">Beyond the words<br />inside an image.</h2><p className={styles.lead}>No text to recognize. Still something to remember.</p></div>
-      <p className={styles.lead}>Project Continuum: save now, understand locally, recover honestly.</p><p>Automatic Vision defaults on for eligible new photographs while preserving an explicit opt-out. Originals save first. Analysis runs sequentially with recoverable progress, cancellation and restart states; generated descriptions remain separate and provisional. Optional secure background processing on Android 15+ can finish one authorized photo while the vault locks after thirty seconds. Earlier Android uses safe pause and resume.</p>
-      <div className={styles.visionGrid}>
-        <div className={styles.visionStory}>
-          <p>In the earlier build 10 acceptance, a text-free synthetic photograph showed a child in a yellow raincoat beside a red bicycle. Qwen3-VL generated a local description; the reviewed and edited version remained linked to the original after an app restart.</p>
-          <blockquote><p>“A red road bicycle is parked against a stone wall. The bike has black tires, handlebars, and a black seat.”</p><footer>Separate RC23 synthetic bicycle fixture · actual generated description</footer></blockquote>
-          <p>Build 29 reports recoverable analysis progress instead of trusting a stale running indicator. Cancellation, worker loss and app restart retain honest paused or terminal states. Review each proposed description: approve, edit, reject or regenerate. Original images remain authoritative.</p>
-          <p>The build 23 check repeated the complete journey with that separate bicycle image: save the encrypted original, analyze pixels locally, accept the description, restart, reopen.</p>
-          <p className={styles.small}>These are integrated acceptance examples, not broad recognition-accuracy measurements. User review and correction are part of the workflow.</p>
+        <nav className={styles.sectionNav} aria-label="Explore Recall">
+          <a href="#inside">The experience</a>
+          <a href="#themes">Four atmospheres</a>
+          <a href="#journey">The journey</a>
+          <a href="#beta">Join the beta</a>
+        </nav>
+      </Section>
+      <Section aria-labelledby="beginning" className={styles.opening}>
+        <p className={styles.eyebrow}>WHY RECALL EXISTS</p>
+        <h2 id="beginning">
+          Saving something isn’t the same
+          <br />
+          as <em>finding it again.</em>
+        </h2>
+        <div className={styles.openingCopy}>
+          <p>
+            It started with a simple problem. We save screenshots, photos, links
+            and reminders because we know they’ll matter later. Then the moment
+            comes, and the thing we saved is somewhere we can’t quite remember.
+          </p>
+          <p>
+            Recall was built to close that gap. A private place to keep what
+            matters, with more ways to find your way back.
+          </p>
         </div>
-        <div className={styles.visionFlow} role="group" aria-label="Verified local image workflow">
-          <p className={styles.eyebrow}>THE IMAGE STAYS THE SOURCE</p>
-          <ol><li><span>01 / ORIGINAL</span><strong>Pixels, not just a caption.</strong><p>Bounded native decoding and local preprocessing.</p></li><li><span>02 / INTERPRETATION</span><strong>Local Qwen3-VL inference.</strong><p>A proposed description you can inspect and correct.</p></li><li><span>03 / REVIEWED MEMORY</span><strong>Reopen both after restart.</strong><p>Original and versioned description remain distinct.</p></li></ol>
-          <a href="/images/recall/eidolon/vision-build10.jpg" target="_blank" rel="noopener noreferrer">Inspect the historical build 10 capture ↗</a>
+      </Section>
+      <Section
+        id="inside"
+        aria-labelledby="home-heading"
+        className={styles.homeSection}
+      >
+        <div className={styles.featureGrid}>
+          <figure className={styles.homeVisual}>
+            <Phone
+              file="home-core"
+              alt="Build 30 compact Home with image thumbnails, evidence-based previews, saved notes and links. Synthetic data."
+            />
+            <figcaption className={styles.caption}>
+              Actual Build 30 interface · Synthetic QA render
+            </figcaption>
+          </figure>
+          <div className={styles.featureCopy}>
+            <p className={styles.eyebrow}>01 / EVERYTHING AT A GLANCE</p>
+            <h2 id="home-heading">
+              Your memories,
+              <br />
+              <em>beautifully organized.</em>
+            </h2>
+            <p>
+              A familiar, compact list that puts your saved information in
+              sight. Recognizable thumbnails. Short, useful previews. Your
+              recent notes and links, ready to open.
+            </p>
+            <ul className={styles.featureList}>
+              <li>
+                <strong>See what you saved.</strong> Thumbnails stay linked to
+                the correct originals.
+              </li>
+              <li>
+                <strong>Pick up the context.</strong> Previews draw from saved
+                evidence and available interpretations.
+              </li>
+              <li>
+                <strong>Go straight there.</strong> Open a memory from its row,
+                or reach Search in one tap.
+              </li>
+            </ul>
+            <p className={styles.caption}>
+              Scrolling Home never starts expensive AI inference. Your edits and
+              rejected interpretations control what appears.
+            </p>
+          </div>
         </div>
-      </div>
-    </Section>
-
-    <Section id="pixel-search" aria-labelledby="pixel-title" className={styles.discoverySection}>
-      <div className={styles.editorial}><div><p className={styles.eyebrow}>02 / VISUAL DISCOVERY · OPTIONAL EMBEDDINGGEMMA PACK</p><h2 id="pixel-title">Describe what<br />you remember.<br /><em>Find what you saved.</em></h2></div><div><p className={styles.lead}>Even when the caption gets it wrong.</p><p>A bicycle photograph was deliberately labelled as a black dog. In RC23’s explicit <strong>Find photos by pixels</strong> path, the visual query still returned the bicycle original.</p><p>The newly imported duplicate ranked first; the earlier, incorrectly captioned original ranked second. Titles, OCR and descriptions did not contribute to this pixel ranking.</p><p className={styles.small}>This is explicit visual search with shared image/text embeddings. Unified Search now brings saved notes, screenshot text, links and image interpretations together. Pixels only remains an explicit option; a possible visual match is not a verified fact.</p></div></div>
-      <div className={styles.queryStudy} role="group" aria-label="Documented RC23 pixel-search example, not an application screenshot"><div><span className={styles.eyebrow}>THE QUERY / DOCUMENTED ACCEPTANCE</span><p>red road bicycle<br />against a stone wall</p></div><div className={styles.ranking}><p><span>01</span>New synthetic bicycle original <small>duplicate image</small></p><p><span>02</span>“black dog on a cream rug” <small>incorrect caption · bicycle pixels</small></p><a href="/images/recall/eidolon/pixels-build14.jpg" target="_blank" rel="noopener noreferrer">View earlier build 14 pixel-retrieval capture ↗</a></div></div>
-    </Section>
-
-    <Section id="vault-studio" aria-labelledby="studio-title" className={styles.studioSection}>
-      <div className={styles.sectionHead}><p className={styles.eyebrow}>03 / VAULT STUDIO</p><h2 id="studio-title">Your memories.<br /><em>Your atmosphere.</em></h2><p>Four original environments. One place that feels like yours.</p></div>
-      <VaultStudio />
-    </Section>
-
-    <Section aria-labelledby="source-title" className={styles.reviewSection}>
-      <div className={styles.editorial}><div><p className={styles.eyebrow}>UNIFIED SEARCH / SOURCE REVIEW</p><h2 id="source-title">A little help finding.<br />A source worth opening.</h2></div><div><p className={styles.lead}>The original record is the point.</p><p>Source Review uses the bundled lightweight Qwen model to select relevant saved passages. Read their context, then open the original. Leaving Search, backgrounding or locking Recall clears private review context.</p><p>A selected passage establishes source origin, not factual certainty. Advanced natural conversational synthesis and image chat remain disabled in Build 29. More natural conversation remains under research; its development evaluations are unqualified.</p></div></div>
-      <div className={styles.sourceTrace}><span>Your question</span><span>Local text retrieval</span><span>Saved source context</span><strong>Open original ↗</strong></div>
-    </Section>
-
-    <Section id="engineering" aria-labelledby="engineering-title" className={styles.engineeringSection}>
-      <div className={styles.sectionHead}><p className={styles.eyebrow}>04 / LADIMUS ENGINEERING</p><h2 id="engineering-title">A real Android app.<br />An entire native pipeline.</h2><p>Independent engineering across the interface, models, encrypted data and the boundaries between them.</p></div>
-      <div className={styles.engineeringRows}>{engineering.map(item => <article key={item.number}><span className={styles.eyebrow}>{item.number}</span><h3>{item.title}</h3><div><p>{item.text}</p><p className={styles.small}>{item.detail}</p></div></article>)}</div>
-      <div className={styles.validation}><div><strong>207<span> / 207</span></strong><p>Reported Build 29 host tests passed</p></div><p>The Android handoff records software Gate A GREEN: protected synthetic upgrades, task-state persistence, bounded worker lifecycle recovery, real Vision and Search, scoped background completion and 4 GB fallback. The portfolio task does not rerun Android qualification. Physical Gate B remains pending.</p></div>
-      <details className={styles.details}><summary>Measured acceptance, with its limits</summary><p>Build 29 saved synthetic originals in about 4.3 seconds before inference. One automatic foreground interpretation took 115.0 seconds on an 8 GB x86_64 emulator. Real pixels-only Search reopened the original. A manually authorized task remained active while the vault was locked at 35 seconds, completed with the screen off, and published only after normal authentication. Cancellation and an active-job force-stop recovered to honest terminal or paused states. These are scoped software observations, not universal timings, accuracy benchmarks or physical ARM64 performance claims.</p><p>API 33 / 4 GB checks preserved the Build 28 synthetic original and exercised safe resource refusal, lifecycle recovery and opt-out persistence. ARM64/x86_64 packaging and 16 KiB alignment were checked. Founder Z Fold 7 hardware acceptance remains a separate pending gate.</p></details>
-    </Section>
-
-    <Section id="privacy" aria-labelledby="privacy-title" className={styles.privacySection}>
-      <p className={styles.eyebrow}>LOCAL BY DESIGN / HONEST ABOUT THE BOUNDARIES</p><h2 id="privacy-title">Your memories stay close.</h2>
-      <p className={styles.lead}>No required in-app account. Device-resident models.<br />Explicit model downloads use Android network permission in Build 29.</p>
-      <p className={styles.privacyCopy}>SQLCipher encrypted local storage, Android Keystore integration and optional supported vault authentication are implemented controls. They are not a guarantee of absolute security. Originals remain under your control; AI interpretations remain open to review.</p>
-      <p className={styles.privacyCopy}>Optional model installation connects to GitHub, which receives your IP address and ordinary download metadata. Downloads start only after consent; unmetered networks are the default. The installer does not upload saved notes, photographs, prompts or search queries. Installed inference runs offline when resources permit. ML Kit can queue SDK diagnostics and attempt connections. Tested diagnostic hosts failed TLS trust before HTTP; DNS/TLS bytes can still occur. Bounded offline zero-traffic QA is not a blanket guarantee about every dependency or application path.</p><div className={styles.securityNotice}><strong>Software qualified. Hardware acceptance pending.</strong><p>Build 29 uses maintained SQLCipher 4.20.0 / LibTomCrypt; the old OpenSSL 3.3.2 payload is absent from the qualified native inventory. Physical-device security and hardware-backed biometric qualification remain open. App lock requires Android 11+ and a secure device credential. Local SDK diagnostics exist; not every diagnostic file is encrypted. No export or recovery exists; device or key loss can permanently lose access. Use disposable synthetic information only.</p></div>
-    </Section>
-
-    <Section id="release-status" aria-labelledby="release-title" className={styles.releaseSection}>
-      <div className={styles.sectionHead}><p className={styles.eyebrow}>05 / UNANNOUNCED PUBLIC QA PREVIEW</p><h2 id="release-title">Project Continuum.<br /><em>Ready for founder testing.</em></h2></div>
-      <ContinuumAccess />
-      <div className={styles.availability}><article><h3>In the base APK</h3><p>Encrypted notes, links and originals. Offline Latin OCR. Unified Search across saved text and image interpretations. Bundled BGE semantic retrieval and lightweight Qwen Source Review. Essential mode keeps saving, OCR and keyword search; Source Review needs Balanced or Platinum.</p></article><article><h3>With approved optional packs</h3><p>Qwen3-VL image descriptions and EmbeddingGemma photo-pixel search. Install the exact approved public packages inside Recall through Settings → Platinum AI, with explicit consent. Gigabyte-scale storage, Platinum mode and adequate current resources are required. No model download starts automatically.</p></article><article><h3>Still unavailable</h3><p>Advanced conversational synthesis, image chat, encrypted export/recovery, incoming shares and cloud sync. Google Play availability is a future goal.</p></article></div>
-      <ContinuumInstallation />
-      <details className={styles.details}><summary>Historical Build 28 · rollback/reference artifact</summary><p>Project Convergence remains preserved as the qualified historical fallback/reference build. Its availability does not make downgrading an updated encrypted vault safe. Do not force downgrade, uninstall Recall or clear app data.</p><p>{convergenceRelease.filename} · {convergenceRelease.bytes.toLocaleString("en-US")} bytes</p><p>SHA-256: <code>{convergenceRelease.sha256}</code></p>{referenceDownload ? <a href={referenceDownload}>Historical Build 28 QA APK</a> : <p>Historical artifact verification unavailable.</p>}</details>
-      <details className={styles.details}><summary>Archived Build 27 · known-good QA artifact</summary><p>The original Platinum Ascension release remains available with its version-specific authorization. This is an archived engineering baseline, not a safe in-place downgrade after Build 28 schema changes. Do not force a downgrade, uninstall or clear app data.</p><p>{platinumRelease.filename} · {platinumRelease.bytes.toLocaleString("en-US")} bytes</p><p>SHA-256: <code>{platinumRelease.sha256}</code></p>{archivedDownload ? <a href={archivedDownload}>Archived Build 27 QA APK ↗</a> : <p>Archived artifact verification unavailable.</p>}</details>
-      <details className={styles.details}><summary>Historical Build 26 · separate private founder release</summary><p>Preserved version-specific access and installation records for Build 26. Use the Build 29 instructions above for the current preview; these historical authorizations do not authorize a substitute artifact.</p><FounderAccess /><FounderInstallation /></details>
-      <details className={styles.details}><summary>Historical RC23 package identity · no public download</summary><p>Superseded internal milestone. Unsupported OpenSSL 3.3.2 applied to this older RC23 candidate; Build 26 uses the maintained provider described above. RC23 remains INTERNAL / CONTROLLED QA ONLY and has no download.</p><dl className={styles.identity}><div><dt>Version / build</dt><dd>{eidolonRelease.version} / {eidolonRelease.build}</dd></div><div><dt>Android / ABIs</dt><dd>7.0 / API24 minimum · target API36 · ARM64 / x86_64</dd></div><div><dt>Package</dt><dd>engineering.ladimus.recall.qa.ascension</dd></div><div><dt>APK filename</dt><dd>{eidolonRelease.filename}</dd></div><div><dt>Size</dt><dd>{eidolonRelease.bytes.toLocaleString("en-US")} bytes</dd></div><div><dt>APK SHA-256</dt><dd><code>{eidolonRelease.sha256}</code></dd></div><div><dt>QA certificate SHA-256</dt><dd><code>{eidolonRelease.signatureVerification?.certificateSha256}</code></dd></div><div><dt>Android checkpoint</dt><dd><code>{eidolonCheckpoint}</code></dd></div></dl></details>
-      <details className={styles.details}><summary>Legacy v0.6 experimental QA · separate from EIDOLON</summary><p>The earlier Luminance package has its own authorization and identity. It does not contain the EIDOLON image features above. Do not downgrade an existing vault to an older package or uninstall to troubleshoot. No safe downgrade or production migration is guaranteed.</p><RecallDownload /></details>
-      <details id="screens" className={styles.details}><summary>Historical Luminance gallery · authentic v0.6 captures</summary><p>Preserved synthetic-data emulator captures from v0.6. These show the historical application, not build 23. Protected-screen policy remained enabled. Current RC23 capture tooling was unavailable; artwork previews are explicitly labelled separately.</p><RecallGallery /></details>
-    </Section>
-
-    <Section aria-labelledby="recall-close" className={styles.closing}>
-      <Image src={site.logo.src} width={site.logo.width} height={site.logo.height} sizes="190px" className={styles.wordmark} alt="Ladimus" />
-      <p className={styles.eyebrow}>RECALL, BY LADIMUS</p><h2 id="recall-close">Keep what matters.<br /><em>Find it when it matters.</em></h2><p>Memory. Intelligence. Atmosphere.<br />Built locally. Developed deliberately.</p><div className={styles.actions}><ActionLink href="/work" variant="primary">Explore all work</ActionLink><ActionLink href={`mailto:${profile.email}?subject=Recall%20development%20enquiry`}>Talk about the engineering</ActionLink></div>
-    </Section>
-  </div>;
+      </Section>
+      <Section
+        id="search"
+        aria-labelledby="search-heading"
+        className={styles.searchSection}
+      >
+        <div className={styles.featureGrid}>
+          <div className={styles.featureCopy}>
+            <p className={styles.eyebrow}>02 / SEARCH NATURALLY</p>
+            <h2 id="search-heading">
+              Find it the way
+              <br />
+              <em>you remember it.</em>
+            </h2>
+            <p className={styles.query}>“That photo of the red bicycle.”</p>
+            <p>
+              You don’t always remember a filename. Search can bring together
+              saved text, screenshot OCR, semantic matches, Vision descriptions
+              and independent visual matches from image pixels.
+            </p>
+            <p>
+              Check why a result matched. Open its original. Stay connected to
+              the source.
+            </p>
+            <p className={styles.caption}>
+              Natural-language concept retrieval, not an unrestricted
+              conversational answer engine. Advanced matches require optional
+              models and indexing; results can be uncertain.
+            </p>
+          </div>
+          <figure className={styles.screenFigure}>
+            <Phone
+              file="search"
+              alt="Actual Build 30 unified Search for red bicycle, finding a synthetic child and bicycle photograph with a provisional AI review label."
+            />
+            <figcaption className={styles.caption}>
+              Actual Build 30 Search · Synthetic fixture render
+            </figcaption>
+          </figure>
+        </div>
+      </Section>
+      <Section
+        id="vision"
+        aria-labelledby="vision-heading"
+        className={styles.visionSection}
+      >
+        <p className={styles.eyebrow}>03 / SEARCHABLE VISUAL MEMORIES</p>
+        <h2 id="vision-heading">
+          Save a photo.
+          <br />
+          <em>Let Recall understand it.</em>
+        </h2>
+        <div className={styles.featureGrid}>
+          <figure className={styles.screenFigure}>
+            <Phone
+              file="vision"
+              alt="Actual Build 30 Vision review of a synthetic photo, with labelled AI interpretation and user controls."
+            />
+            <figcaption className={styles.caption}>
+              Actual Build 30 review · Synthetic fixture render
+            </figcaption>
+          </figure>
+          <div className={styles.featureCopy}>
+            <p>
+              With the optional local Vision model, Recall can suggest a title,
+              description and searchable visual concepts. Your photograph stays
+              the original. The AI’s interpretation stays an interpretation.
+            </p>
+            <ol className={styles.reviewSteps}>
+              <li>
+                <span>01</span>
+                <div>
+                  <h3>Save the original.</h3>
+                  <p>Your image is preserved before analysis begins.</p>
+                </div>
+              </li>
+              <li>
+                <span>02</span>
+                <div>
+                  <h3>Review what AI sees.</h3>
+                  <p>Generated text is labelled and may be wrong.</p>
+                </div>
+              </li>
+              <li>
+                <span>03</span>
+                <div>
+                  <h3>Keep the final say.</h3>
+                  <p>Approve, edit, reject or regenerate the description.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </Section>
+      <Section
+        id="processing"
+        aria-labelledby="processing-heading"
+        className={styles.processingSection}
+      >
+        <div className={styles.processingGrid}>
+          <div className={styles.featureCopy}>
+            <p className={styles.eyebrow}>
+              04 / INTELLIGENCE THAT RESPECTS YOUR TIME
+            </p>
+            <h2 id="processing-heading">
+              Let it work
+              <br />
+              <em>while you live.</em>
+            </h2>
+            <p>
+              Save first. Analyze in a recoverable queue. When eligible,
+              optionally let an already-authorized photo finish while you step
+              away.
+            </p>
+            <p>
+              Automatic analysis is a separate choice from background
+              continuation. The vault still locks, and protected results wait
+              for your normal authentication.
+            </p>
+            <p className={styles.caption}>
+              Background completion defaults Off on supported Android 15+
+              devices, with notifications and informed opt-in. Android can stop
+              it. Earlier Android pauses for recovery; uninterrupted execution
+              is not guaranteed.
+            </p>
+          </div>
+          <div
+            className={styles.processFlow}
+            aria-label="Recoverable analysis workflow"
+          >
+            <p className={styles.caption}>
+              PROCESSING FLOW · PRODUCT ILLUSTRATION
+            </p>
+            <ol>
+              <li>
+                <span>01</span>
+                <strong>Original safely saved</strong>
+                <p>Analysis can wait.</p>
+              </li>
+              <li>
+                <span>02</span>
+                <strong>One authorized task</strong>
+                <p>Queue, pause, cancel or recover.</p>
+              </li>
+              <li>
+                <span>03</span>
+                <strong>Vault locks</strong>
+                <p>
+                  The private worker has no vault key or general memory access.
+                </p>
+              </li>
+              <li>
+                <span>04</span>
+                <strong>Return on your terms</strong>
+                <p>Authenticate to review the result.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+        <details className={styles.disclosure}>
+          <summary>
+            See the actual analysis queue and separate processing controls
+          </summary>
+          <div className={styles.proofScreens}>
+            <figure className={styles.screenFigure}>
+              <Phone
+                file="queue"
+                alt="Actual Build 30 queue: zero waiting, four descriptions ready for review. Completed work, not active inference."
+              />
+              <figcaption className={styles.caption}>
+                Actual queue · 0 waiting / 4 reviews
+                <br />
+                Synthetic render; not a live background task.
+              </figcaption>
+            </figure>
+            <figure className={styles.screenFigure}>
+              <Phone
+                file="settings"
+                alt="Actual Build 30 Processing settings: automatic photo analysis On, separate background continuation Off."
+              />
+              <figcaption className={styles.caption}>
+                Separate automatic/background controls
+                <br />
+                Actual Build 30 synthetic render.
+              </figcaption>
+            </figure>
+          </div>
+        </details>
+      </Section>
+      <Section
+        id="privacy"
+        aria-labelledby="privacy-heading"
+        className={styles.privacySection}
+      >
+        <Image
+          src="/images/recall/beta/icon.png"
+          width={96}
+          height={96}
+          alt="Recall Emerald Memory Vault"
+        />
+        <p className={styles.eyebrow}>05 / PRIVACY BELONGS TO YOU</p>
+        <h2 id="privacy-heading">
+          Your memories.
+          <br />
+          Your device. <em>Your control.</em>
+        </h2>
+        <div className={styles.privacyGrid}>
+          <div>
+            <h3>A private encrypted vault.</h3>
+            <p>
+              SQLCipher protects local storage, with Android Keystore
+              integration and optional authentication protection. App capture
+              protection stays enabled.
+            </p>
+          </div>
+          <div>
+            <h3>Intelligence stays local.</h3>
+            <p>
+              AI analysis runs on your device. Optional model packs need a
+              network download; your choices control which capabilities are
+              installed.
+            </p>
+          </div>
+          <div>
+            <h3>Interpretations belong to you.</h3>
+            <p>
+              Inspect the original, review generated descriptions and decide
+              what to keep. No claim of perfect protection or external security
+              certification.
+            </p>
+          </div>
+        </div>
+      </Section>
+      <Section
+        id="themes"
+        aria-labelledby="themes-heading"
+        className={styles.themeSection}
+      >
+        <p className={styles.eyebrow}>06 / MAKE RECALL YOURS</p>
+        <h2 id="themes-heading">
+          One memory app.
+          <br />
+          <em>Your atmosphere.</em>
+        </h2>
+        <BetaThemes />
+      </Section>
+      <Section
+        id="journey"
+        aria-labelledby="journey-heading"
+        className={styles.journeySection}
+      >
+        <p className={styles.eyebrow}>THE ROAD TO PUBLIC BETA</p>
+        <h2 id="journey-heading">
+          Built one memory
+          <br />
+          <em>at a time.</em>
+        </h2>
+        <p className={styles.journeyIntro}>
+          First, save. Then read. Understand. Search. Recover. And finally,
+          welcome people into a more refined experience. Each chapter made the
+          next one possible.
+        </p>
+        <ol className={styles.timeline}>
+          {chapters.map(([phase, heading, text], i) => (
+            <li key={phase}>
+              <span className={styles.chapterNumber}>
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <p className={styles.eyebrow}>{phase}</p>
+                <h3>{heading}</h3>
+                <p>{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className={styles.caption}>
+          Authentic development phases, not a calendar of historical public
+          releases. Progress is ongoing; the beta is an invitation to help
+          refine it.
+        </p>
+      </Section>
+      <Section
+        id="beta"
+        aria-labelledby="beta-heading"
+        className={styles.betaSection}
+      >
+        <div className={styles.invitation}>
+          <Image
+            src="/images/recall/beta/icon.png"
+            width={80}
+            height={80}
+            alt="Official Recall icon"
+          />
+          <p className={styles.eyebrow}>THE NEXT CHAPTER</p>
+          <h2 id="beta-heading">
+            Be part of what
+            <br />
+            <em>Recall becomes.</em>
+          </h2>
+          <p>
+            Recall is entering public beta, and I’d love for you to try it. Save
+            something you care about, see how it works, and tell us what could
+            be better.
+          </p>
+          <p>Your feedback will help shape what comes next.</p>
+          <div className={styles.actions}>
+            {download ? (
+              <a className={styles.primary} href={download}>
+                Download Android Beta
+              </a>
+            ) : (
+              <p role="status">
+                Download unavailable: exact artifact verification is incomplete.
+              </p>
+            )}
+            <a className={styles.secondary} href="#feedback">
+              Share Feedback
+            </a>
+            <a className={styles.textLink} href="#android-installation">
+              How to Install
+            </a>
+          </div>
+          <p className={styles.caption}>
+            Public Android Beta · Build 30 · 568,268,917 bytes (568.3 MB / 542.0
+            MiB)
+            <br />
+            Direct APK from the official Ladimus GitHub release channel. No
+            GitHub account needed.
+          </p>
+        </div>
+        <div id="android-installation" className={styles.installation}>
+          <p className={styles.eyebrow}>GETTING STARTED</p>
+          <h3>From download to your first memory.</h3>
+          <ol>
+            <li>
+              <strong>Download the official Build 30 APK.</strong> Use the
+              button on this page. Android 7.0+ (API 24), ARM64 or x86_64; allow
+              room for the 568.3 MB download and installation.
+            </li>
+            <li>
+              <strong>Open the downloaded file.</strong> Use your browser’s
+              download list or Android Files. Keep Play Protect enabled. Allow
+              installation from your chosen source only when Android prompts;
+              you can turn that permission off afterward.
+            </li>
+            <li>
+              <strong>Open Recall and set up your vault.</strong> Review
+              Settings and optional app lock. Existing compatible QA users
+              should authenticate normally after updating.
+            </li>
+            <li>
+              <strong>Choose optional local AI.</strong> Settings → Platinum AI
+              offers verified model downloads. Use Wi-Fi, check displayed
+              storage requirements and keep sufficient battery. Packs need about
+              2.42 GB of additional compressed downloads plus installation
+              space. Full capabilities require the supported 6 GB memory tier,
+              available resources and acceptable thermal state; core features
+              remain available without them.
+            </li>
+            <li>
+              <strong>Save something and try Search.</strong> Start with
+              disposable test information. Open the matching source and review
+              any AI interpretation.
+            </li>
+          </ol>
+          <p>
+            <strong>
+              Already using a compatible QA build? Upgrade in place. Do not
+              uninstall Recall or clear app data.
+            </strong>{" "}
+            Preserve your vault and models. Stop on signing or downgrade errors.
+            Historical APK availability does not mean an updated vault can
+            safely downgrade.
+          </p>
+          <details className={styles.disclosure}>
+            <summary>Beta limitations &amp; data protection</summary>
+            <p>
+              This is beta software and may contain bugs. Software Gate A is
+              GREEN; physical Z Fold 7 Gate B acceptance remains pending.
+              Physical ARM64 execution, OEM interruptions, foldable behavior and
+              battery/thermal performance require further hardware acceptance.
+              No device-wide guarantee or independent security certification is
+              claimed.
+            </p>
+            <p>
+              Use disposable information while evaluating it. There is no
+              qualified recovery/export or device-transfer path. Device/key
+              loss, uninstalling or clearing data can permanently lose access.
+              This direct-distribution beta retains the QA package and signer
+              for compatible upgrades; future Google Play migration is not
+              promised. Recall is not yet a Google Play release.
+            </p>
+            <p>
+              AI can be inaccurate. Advanced capabilities depend on installed
+              models, resources and Android version. Native model search
+              currently scans up to 500 indexed memories; optional pixel
+              indexing may be slow initially. Unrestricted conversational
+              answers and image chat remain disabled.
+            </p>
+            <p>
+              Automatic analysis defaults On for eligible new photos when no
+              preference exists; explicit Off is preserved. Background
+              continuation defaults Off, requires informed opt-in and
+              notifications on Android 15+, and holds only one authorized
+              photo/task key for up to five minutes. Vault lock occurs after
+              thirty seconds. Android can stop work; authentication is required
+              to apply protected results.
+            </p>
+          </details>
+          <details className={styles.disclosure}>
+            <summary>Exact Build 30 identity &amp; verified download</summary>
+            <dl className={styles.identity}>
+              <dt>Version / build</dt>
+              <dd>0.7.0-qa / 30 · public beta distribution</dd>
+              <dt>Package</dt>
+              <dd>engineering.ladimus.recall.qa.ascension</dd>
+              <dt>APK</dt>
+              <dd>{betaIdentity.filename}</dd>
+              <dt>SHA-256</dt>
+              <dd>
+                <code>{betaIdentity.sha256}</code>
+              </dd>
+              <dt>Bytes</dt>
+              <dd>568268917</dd>
+              <dt>Signing certificate SHA-256</dt>
+              <dd>
+                <code>{betaCertificate}</code>
+              </dd>
+              <dt>Release tag</dt>
+              <dd>{betaTag}</dd>
+              <dt>Product / qualification evidence</dt>
+              <dd>
+                <code>
+                  {betaSource}
+                  <br />
+                  {betaEvidence}
+                </code>
+              </dd>
+            </dl>
+            <p>
+              The exact signed APK is unchanged. Download availability requires
+              a matching local signature, GitHub asset size/digest, explicit
+              Directive 015 authorization and complete anonymous streamed
+              checksum verification. Identity verification is not
+              physical-device acceptance.
+            </p>
+            <p>
+              <a href={platinumModelRelease}>Optional model information</a> ·{" "}
+              <a href={platinumModelNotices}>Model provenance &amp; notices</a>{" "}
+              · <a href={platinumModelLicense}>Apache-2.0 licenses</a>
+            </p>
+          </details>
+          <details className={styles.disclosure}>
+            <summary>Historical reference &amp; visual provenance</summary>
+            <p>
+              Build 29 remains a historical QA artifact.{" "}
+              {historical && <a href={historical}>Historical Build 29 APK</a>} —
+              availability is not a safe downgrade instruction. Earlier release
+              records remain preserved.
+            </p>
+            <p>
+              Home and theme images are genuine Build 30 synthetic-fixture
+              renders from qualified source 9bd9a79. Final signed e476f24
+              changes only three image-detail labels; Home and theme source is
+              unchanged. Search and Vision are fresh e476f24 renders. No
+              personal vault content is shown. The separate authorized QA probe
+              asserts FLAG_SECURE; production capture protection was never
+              weakened. The process flow and phone framing are product
+              illustrations/decorative compositions, not captured Android
+              hardware. Older Build 10/14 media is not presented as Build 30.
+            </p>
+          </details>
+        </div>
+        <div id="feedback">
+          <BetaFeedback />
+        </div>
+      </Section>
+    </div>
+  );
 }

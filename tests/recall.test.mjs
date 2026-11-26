@@ -8,7 +8,7 @@ import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {recallRelease,recallDownload,recallFileSize,recallReleasePresentation} from '../src/features/recall/release.ts';
 import {recallScreens,recallScreenPath} from '../src/features/recall/screens.ts';
-import {eidolonRelease,eidolonCheckpoint,vaultEnvironments} from '../src/features/recall/eidolon.ts';
+import {eidolonRelease,vaultEnvironments} from '../src/features/recall/eidolon.ts';
 
 const asset='https://downloads.example.test/releases/'+recallRelease.filename;
 function verified(overrides={}){
@@ -59,7 +59,7 @@ test('all three project cards use their explicit visual; Recall cannot fall thro
  for(const project of data.projects){
   const html=renderToStaticMarkup(React.createElement(ProjectCard,{project}));
   assert.ok(html.includes(project.detailUrl));
-  if(project.slug==='recall'){assert.ok(html.includes('/images/recall/luminance/final-home.png'));assert.ok(!html.includes('Review-only diagram'));assert.ok(html.includes('Public QA'));assert.ok(html.includes('Historical v0.6 capture'));}
+  if(project.slug==='recall'){assert.ok(html.includes('/images/recall/beta/home-core.webp'));assert.ok(!html.includes('Review-only diagram'));assert.ok(html.includes('Public Android Beta'));assert.ok(html.includes('Synthetic fixture render'));}
   if(project.slug==='ladimus-review'){assert.ok(html.includes('Review-only diagram'));assert.ok(!html.includes('luminance/final-home.png'));}
   if(project.slug==='ask-ladimus'){assert.ok(html.includes('Bounded retrieval'));assert.ok(!html.includes('luminance/final-home.png'));}
  }
@@ -108,27 +108,7 @@ test('the gallery exposes six readable originals and identifies the synthetic st
  for(const screen of recallScreens.slice(1)){assert.ok(html.includes(recallScreenPath(screen.file)));assert.ok(html.includes(`id="screen-${screen.id}"`));}
  assert.ok(!html.includes('original-memory-qa.png'));
 });
-test('the Recall page separates current Continuum QA, historical milestones and legacy evidence',()=>{
- const {RecallVisual,RecallGallery}=load('src/features/recall/recall-visual.tsx',{'next/image':{default:photo},'./screens':{recallScreens,recallScreenPath}});
- const {RecallDownload}=load('src/features/recall/recall-download.tsx',{'./release':{recallRelease,recallDownload,recallFileSize,recallReleasePresentation}});
- const founder=load('src/features/recall/founder-access.tsx',{'./founder-release':load('src/features/recall/founder-release.ts')});
- const platinum=load('src/features/recall/platinum-release.ts',{'./release':{recallDownload}});
- const platinumUi=load('src/features/recall/platinum-access.tsx',{'./platinum-release':platinum,'./release':{recallFileSize}});
- const convergence=load('src/features/recall/convergence-release.ts',{'./release':{recallDownload}});
- const convergenceUi=load('src/features/recall/convergence-access.tsx',{'./convergence-release':convergence,'./platinum-release':platinum,'./release':{recallFileSize}});
- const continuum=load('src/features/recall/continuum-release.ts',{'./release':{recallDownload}});
- const continuumUi=load('src/features/recall/continuum-access.tsx',{'./continuum-release':continuum,'./platinum-release':platinum,'./release':{recallFileSize}});
- const {default:Page}=load('src/app/projects/recall/page.tsx',{'@/features/recall/continuum-access':continuumUi,'@/features/recall/continuum-release':continuum,'@/features/recall/convergence-access':convergenceUi,'@/features/recall/convergence-release':convergence,'@/features/recall/platinum-access':platinumUi,'@/features/recall/platinum-release':platinum,'@/features/recall/founder-access':founder,'next/image':{default:photo},'@/components/ui/section':{Section:({children,...props})=>React.createElement('section',props,children)},'@/components/ui/action-link':{ActionLink:({href,children})=>React.createElement('a',{href},children)},'@/features/recall/recall-visual':{RecallVisual,RecallGallery},'@/features/recall/recall-download':{RecallDownload},'@/features/recall/screens':{recallScreens,recallScreenPath},'@/features/recall/release':{recallRelease,recallReleasePresentation},'@/features/recall/eidolon':{eidolonRelease,eidolonCheckpoint},'@/features/recall/vault-studio':{VaultStudio:()=>React.createElement('div',null,'Four artwork environments')},'@/config/site':load('src/config/site.ts')});
- const html=renderToStaticMarkup(React.createElement(Page));
- for(const phrase of ['PROJECT CONTINUUM','Source Review','207','does not rerun Android qualification','Unsupported OpenSSL 3.3.2','permanently','Legacy v0.6 experimental QA','no public download','Do not store personal','historical build 10','Unified Search now brings saved notes','Advanced natural conversational synthesis and image chat remain disabled in Build 29'])assert.ok(html.includes(phrase),phrase);
- assert.ok(html.indexOf(continuum.continuumUrl)<html.indexOf(convergence.convergenceUrl));
- assert.ok(html.includes('Project Continuum · Build 29 · Android QA Preview'));
- assert.ok(html.includes('Historical Build 28 · rollback/reference artifact'));
- assert.ok(html.includes('does not make downgrading an updated encrypted vault safe'));
- assert.ok(!html.includes('biometric app lock are not available'));
- assert.ok(!html.includes('65 passing host tests'));
-});
-
+// Current launch rendering is covered in beta-release.test.mjs; historical policies remain below.
 
 test('RC23 never inherits legacy download, authorization or asset proof',()=>{
  assert.equal(eidolonRelease.build,23);assert.equal(eidolonRelease.version,'0.7.0-qa');

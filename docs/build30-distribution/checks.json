@@ -1,0 +1,13 @@
+{
+  "allNodeTests": {
+    "pass": 542,
+    "fail": 0,
+    "command": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "typeScript": "PASS: npm run typecheck",
+  "eslint": "PASS: npm run lint -- max warnings0",
+  "productionBuild": "PASS: npm run build",
+  "browser": "PASS: local production build, five widths DPR2, touch/keyboard/200percent/reducedmotion/feedback/images/anchors/directCTA/SEO/4 unrelated routes",
+  "apkIntegrity": "PASS: complete anonymous single HTTP200 payload, SHA256 and byte count match, workflow45886454718",
+  "qualificationScope": "Website qualification; preserves reported Android Gate A and pending physical Gate B; not a new Android qualification"
+}

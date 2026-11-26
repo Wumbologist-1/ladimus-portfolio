@@ -1,0 +1,130 @@
+{
+  "security": "Separate authorized QA View.draw probe asserted FLAG_SECURE; production unchanged. All memory content synthetic.",
+  "homeEquivalence": "Home/theme source 9bd9a79 is unchanged in signed e476f24 except three unrelated detail labels; see D014 final-copy-equivalence.json.",
+  "records": [
+    {
+      "file": "home-core.webp",
+      "category": "synthetic-test-fixture-render",
+      "source": "C:/Users/luist/Documents/Codex/2026-11-23/ladimus-engineering-directive-014-operation-first/outputs/current/home-core.png",
+      "sourceCommit": "9bd9a796d2f1b82f49b69da3939fc22e9f4a8aec",
+      "sourceSha256": "4918071a39c17f18ad90ef3b99ce378df2f5e28e9c2f1f49dd45a28bee068925",
+      "sha256": "5db03a05d4d239d8a3ec83f87fdbe8d7fe2386c62eda38a1e28e778a71b02815",
+      "bytes": 94734,
+      "width": 720,
+      "height": 1600,
+      "transform": "Resize to 720px wide; WebP quality88; no content edits",
+      "flagSecureAsserted": true
+    },
+    {
+      "file": "home-castle.webp",
+      "category": "synthetic-test-fixture-render",
+      "source": "C:/Users/luist/Documents/Codex/2026-11-23/ladimus-engineering-directive-014-operation-first/outputs/current/home-castle.png",
+      "sourceCommit": "9bd9a796d2f1b82f49b69da3939fc22e9f4a8aec",
+      "sourceSha256": "a8dba6d76f722bb7aea98b138b871996f7c19e9460335b0b219206da1dca742c",
+      "sha256": "51bbbe91c83f7638557772bb50383f86ce99b8e112cb6d5f1478ad438eb2a67c",
+      "bytes": 108928,
+      "width": 720,
+      "height": 1600,
+      "transform": "Resize to 720px wide; WebP quality88; no content edits",
+      "flagSecureAsserted": true
+    },
+    {
+      "file": "home-sunset.webp",
+      "category": "synthetic-test-fixture-render",
+      "source": "C:/Users/luist/Documents/Codex/2026-11-23/ladimus-engineering-directive-014-operation-first/outputs/current/home-sunset.png",
+      "sourceCommit": "9bd9a796d2f1b82f49b69da3939fc22e9f4a8aec",
+      "sourceSha256": "553a0077b135541900e7763d223fd464848fe35ab6744705444a3557e5b34c76",
+      "sha256": "72ddcf631c791e261615bb8f6cc39c0b9fea39eaedbb81fd502479133bc535ed",
+      "bytes": 127610,
+      "width": 720,
+      "height": 1600,
+      "transform": "Resize to 720px wide; WebP quality88; no content edits",
+      "flagSecureAsserted": true
+    },
+    {
+      "file": "home-aurora.webp",
+      "category": "synthetic-test-fixture-render",
+      "source": "C:/Users/luist/Documents/Codex/2026-11-23/ladimus-engineering-directive-014-operation-first/outputs/current/home-aurora.png",
+      "sourceCommit": "9bd9a796d2f1b82f49b69da3939fc22e9f4a8aec",
+      "sourceSha256": "af2e1b3be8f2023154d4b0df50271b5f048d3ccccc95f10b6dd61c2c951389df",
+      "sha256": "1432aafca5330cf7e03209bda7c95babf86eb9cd10cb72955b58d7cffc8092d8",
+      "bytes": 102714,
+      "width": 720,
+      "height": 1600,
+      "transform": "Resize to 720px wide; WebP quality88; no content edits",
+      "flagSecureAsserted": true
+    },
+    {
+      "file": "search.webp",
+      "category": "synthetic-test-fixture-render",
+      "source": "C:/Users/luist/Documents/Codex/2026-11-26/directive-015-open-memory/outputs/current/media/search-red-bicycle.png",
+      "sourceCommit": "e476f245f0f039fd24ce66f51ab280f4069df867",
+      "sourceSha256": "399767fb5aadce6e18bb678c58da575313301d2576333edbd6a86b2efb2c6ef9",
+      "sha256": "feb4fd32910275e9eeddbf53bd2a08651940acd079c009b870eae0dbe2905e4f",
+      "bytes": 122974,
+      "width": 720,
+      "height": 1600,
+      "transform": "Resize to 720px wide; WebP quality88; no content edits",
+      "flagSecureAsserted": true
+    },
+    {
+      "file": "vision.webp",
+      "category": "synthetic-test-fixture-render",
+      "source": "C:/Users/luist/Documents/Codex/2026-11-26/directive-015-open-memory/outputs/current/media/vision-review.png",
+      "sourceCommit": "e476f245f0f039fd24ce66f51ab280f4069df867",
+      "sourceSha256": "ac2752ada672c5b42e081fe906dcc26e4e7ffb1ceddbec2cd457cc5ccb2fd8b3",
+      "sha256": "f6e757618c9615a6f16569777699ace9447effd065d0b41a1408e720030dd492",
+      "bytes": 92204,
+      "width": 720,
+      "height": 1600,
+      "transform": "Resize to 720px wide; WebP quality88; no content edits",
+      "flagSecureAsserted": true
+    },
+    {
+      "file": "queue.webp",
+      "category": "synthetic-test-fixture-render",
+      "source": "C:/Users/luist/Documents/Codex/2026-11-26/directive-015-open-memory/outputs/current/media/analysis-queue.png",
+      "sourceCommit": "e476f245f0f039fd24ce66f51ab280f4069df867",
+      "sourceSha256": "ca0d5ba0310a58e498d836a6ee19b793f9c567c20feb284a06ce28d8606346ab",
+      "sha256": "150d75368f69a4dac846ce7dd6482ac7eef57ab83ce887d1f2891e11e40b1f53",
+      "bytes": 90930,
+      "width": 720,
+      "height": 1600,
+      "transform": "Resize to 720px wide; WebP quality88; no content edits",
+      "flagSecureAsserted": true
+    },
+    {
+      "file": "settings.webp",
+      "category": "synthetic-test-fixture-render",
+      "source": "C:/Users/luist/Documents/Codex/2026-11-26/directive-015-open-memory/outputs/current/media/processing-settings.png",
+      "sourceCommit": "e476f245f0f039fd24ce66f51ab280f4069df867",
+      "sourceSha256": "3bed8e0b2b1b67e5a5578a023f289598f34802f23418b4ebd3a5b0edff210053",
+      "sha256": "aa6aa48c71035db531988a0c8978385232634f588c9f4a2eb249665f579ba395",
+      "bytes": 98562,
+      "width": 720,
+      "height": 1600,
+      "transform": "Resize to 720px wide; WebP quality88; no content edits",
+      "flagSecureAsserted": true
+    },
+    {
+      "file": "icon.png",
+      "category": "approved-brand-asset",
+      "sourceSha256": "545f7802ed99314523cad83f834ee2298874f836fe57a8b2c4a00c84c139e6ee",
+      "sha256": "e327e587f5ba4866bc43b7b9ca938700e1a286b84cfa731948da47a5aa79d936",
+      "bytes": 458347,
+      "transform": "Approved 1254x1254 master resized to 512x512; no redesign"
+    },
+    {
+      "file": "social.png",
+      "category": "decorative-marketing-composition",
+      "sources": [
+        "home-core.webp",
+        "icon.png"
+      ],
+      "sha256": "00ac672725be746e1f03e52a323a4d7fd3dd69aca80061ac2e23112e274467fb",
+      "bytes": 234553,
+      "width": 1200,
+      "height": 630
+    }
+  ]
+}

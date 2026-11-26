@@ -3,18 +3,10 @@ import {recallScreens, recallScreenPath} from "./screens";
 import styles from "./recall.module.css";
 
 export function RecallVisual({hero = false}: {hero?: boolean}) {
-  const screen = recallScreens[0];
-  return <figure className={`${styles.visual} ${hero ? styles.heroVisual : ""}`} aria-label="Recall Android QA application capture">
-    <div className={styles.visualLabel}><span>PROJECT EIDOLON</span><span>v0.7 · Internal QA</span></div>
-    <div className={styles.device}>
-      <Image src={recallScreenPath(screen.file)} width={1080} height={2400}
-        sizes={hero ? "(max-width: 640px) 72vw, 280px" : "220px"}
-        alt={screen.alt}
-        preload={hero} />
-    </div>
-    <figcaption>Historical v0.6 capture · synthetic content · Android emulator<br />
-      {hero && <a href={recallScreenPath(screen.file)} target="_blank" rel="noopener noreferrer">View full-size Home capture ↗</a>}
-    </figcaption>
+  return <figure className={`${styles.visual} ${hero ? styles.heroVisual : ""}`} aria-label="Recall Build 30 public Android beta">
+    <div className={styles.visualLabel}><span>RECALL BY LADIMUS</span><span>Build 30 · Public Beta</span></div>
+    <div className={styles.device}><Image src="/images/recall/beta/home-core.webp" width={720} height={1600} sizes={hero ? "(max-width:640px) 72vw, 280px" : "220px"} alt="Actual Build 30 compact Home with saved memories and Search. Synthetic QA fixture render." preload={hero}/></div>
+    <figcaption>Build 30 · Synthetic fixture render · No personal memories</figcaption>
   </figure>;
 }
 

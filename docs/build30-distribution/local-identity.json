@@ -1,0 +1,21 @@
+{
+  "checkedDate": "2026-11-26",
+  "method": "Fresh Get-FileHash, actual file length, Android apksigner verify --print-certs and aapt dump badging; existing signed file not rebuilt",
+  "filename": "recall-0.7.0-first-impression-build30-e476f24-qa-arm64-x86_64.apk",
+  "bytes": 568268917,
+  "sha256": "ff41f4da4e088d6be11482cbc89b1aeee68bee5e7c09aefa8bc39ffba9081138",
+  "certificateSha256": "e28c77cccb4d589fb1963f5159bd9b42fad66637532129d840edd8ecebcd42d5",
+  "package": "engineering.ladimus.recall.qa.ascension",
+  "version": "0.7.0-qa",
+  "versionCode": 30,
+  "minSdk": 24,
+  "targetSdk": 36,
+  "architectures": [
+    "arm64-v8a",
+    "x86_64"
+  ],
+  "productSource": "e476f245f0f039fd24ce66f51ab280f4069df867",
+  "qualificationEvidence": "1d41abfa526741936398606d1b2e49c703c73df2",
+  "gateA": "green-software-qualified",
+  "gateB": "pending-founder-hardware"
+}
