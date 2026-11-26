@@ -1,0 +1,24 @@
+{
+  "freeBefore": 51925118976,
+  "freeAfter": 51932467200,
+  "files": [
+    {
+      "path": "C:\\Users\\luist\\Documents\\Codex\\2026-11-26\\directive-015-open-memory\\outputs\\current\\local-390.png",
+      "bytes": 3060240,
+      "sha256": "DE61D15E752E403ABCB07BE342F1814E2365ADA7F9ABA5F356CED789A03E60BA",
+      "replacement": "C:\\Users\\luist\\Documents\\Codex\\2026-11-26\\directive-015-open-memory\\outputs\\current\\production-390.png",
+      "deleted": true,
+      "reason": "Superseded successful local QA screenshot; final production screenshot and both passing summaries retained. Not claimed byte-identical."
+    },
+    {
+      "path": "C:\\Users\\luist\\Documents\\Codex\\2026-11-26\\directive-015-open-memory\\outputs\\current\\local-1440.png",
+      "bytes": 4283794,
+      "sha256": "4602599F1713911ADA1B630C6622CA29EDCF80532051C26F56F71DE76DE7E88F",
+      "replacement": "C:\\Users\\luist\\Documents\\Codex\\2026-11-26\\directive-015-open-memory\\outputs\\current\\production-1440.png",
+      "deleted": true,
+      "reason": "Superseded successful local QA screenshot; final production screenshot and both passing summaries retained. Not claimed byte-identical."
+    }
+  ],
+  "logicalDeletedBytes": 7344034.0,
+  "scope": "Two explicitly named disposable successful QA captures; no recursive delete, source/APK/model/user data touched"
+}

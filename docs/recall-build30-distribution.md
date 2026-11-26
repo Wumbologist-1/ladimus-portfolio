@@ -48,3 +48,10 @@ Guide explains Android install-source prompts, Play Protect, vault setup, option
 See build30-distribution validation receipts and engineering checkpoint for final counts, browser results, production commit/deployment identity and actual public smoke tests. Deployment uses existing main-to-Vercel Git integration and production project prj_p0vzWF1sQsIbo7mAfynWTl14mxb0. Do not infer READY or public content from a push alone.
 
 Current limits: beta bugs possible; physical Fold7/ARM64/OEM/thermal/battery acceptance pending; AI fallible; no unrestricted conversational synthesis; native model scan bounded to500 indexed memories; optional pixel indexing can be slow initially. Identity/software verification is not hardware acceptance or external cryptographic certification.
+
+
+## Observed public launch
+
+Implementation41ba0cc2222397dad71aff14de95430c1f87d5bd deployed READY as dpl_E12YTtz5UfqqSRDd5ohCGu3kzXrV on the existing production alias. Actual anonymous public page, downloadHEAD, image hashes and five-width browser checks passed.542/542Node tests, TypeScript, ESLint and productionbuild passed. All four themes, ordinary/longUnicode email handoff/copy handler, keyboard,200%text and reducedmotion passed. Automated main-regionWCAG violation count0; this is not exhaustive screen-reader/device certification. No test email was sent; delivery depends on the tester’s configured mail app/provider.
+
+Post-launch evidence-only commit preserves product code unchanged; final current deployment identity is recorded in the task FINAL-HANDOFF.md. Task preview/emulators/verifiers are stopped.7344034logical bytes of superseded successful local PNGs were removed under explicit-path checks; final public screenshots and summaries remain. Final APK/model/source/user-data assets remain preserved.

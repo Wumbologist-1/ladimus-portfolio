@@ -1,0 +1,20 @@
+{
+  "id": "dpl_E12YTtz5UfqqSRDd5ohCGu3kzXrV",
+  "url": "ladimus-portfolio-2hnr73298-ladimus.vercel.app",
+  "state": "READY",
+  "readyState": "READY",
+  "target": "production",
+  "project": {
+    "id": "prj_p0vzWF1sQsIbo7mAfynWTl14mxb0",
+    "name": "ladimus-portfolio",
+    "framework": "nextjs"
+  },
+  "commit": "41ba0cc2222397dad71aff14de95430c1f87d5bd",
+  "branch": "main",
+  "aliases": [
+    "ladimus-portfolio.vercel.app",
+    "ladimus-portfolio-ladimus.vercel.app",
+    "ladimus-portfolio-git-main-ladimus.vercel.app"
+  ],
+  "ready": 1795722926972
+}
