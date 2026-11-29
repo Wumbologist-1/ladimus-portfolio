@@ -1,0 +1,33 @@
+{
+  "portfolioCommit": "0811d2347f82b37267a7cd89a6a75804027177c4",
+  "historicalOnly": true,
+  "sourcePolicy": "import { recallDownload, type RecallRelease } from \"./release\";\nimport hosting from \"./beta-verification.json\";\n\nexport const betaIdentity = {\n  version: \"0.7.0-qa\",\n  build: 30,\n  platform: \"android\",\n  filename: \"recall-0.7.0-first-impression-build30-e476f24-qa-arm64-x86_64.apk\",\n  bytes: 568268917,\n  sha256: \"ff41f4da4e088d6be11482cbc89b1aeee68bee5e7c09aefa8bc39ffba9081138\",\n  minAndroid: \"7.0\",\n  architectures: [\"arm64-v8a\", \"x86_64\"],\n} as const;\nexport const betaTag = \"v0.7.0-beta.30\";\nexport const betaUrl = `https://github.com/Wumbologist-1/recall-android-releases/releases/download/${betaTag}/${betaIdentity.filename}`;\nexport const betaCertificate =\n  \"e28c77cccb4d589fb1963f5159bd9b42fad66637532129d840edd8ecebcd42d5\";\nexport const betaSource = \"e476f245f0f039fd24ce66f51ab280f4069df867\";\nexport const betaEvidence = \"1d41abfa526741936398606d1b2e49c703c73df2\";\nconst authorization = {\n  directive: \"015\",\n  date: \"2026-11-26\",\n  build: 30,\n  version: betaIdentity.version,\n  sha256: betaIdentity.sha256,\n  scope: \"public-android-beta\",\n} as const;\nexport const betaRelease = {\n  ...betaIdentity,\n  channel: \"public-beta\",\n  downloadUrl: betaUrl,\n  gateA: \"green-software-qualified\",\n  gateB: \"pending-founder-hardware\",\n  sourceCommit: betaSource,\n  evidenceCommit: betaEvidence,\n  tag: betaTag,\n  authorization,\n  signature: {\n    sha256: betaIdentity.sha256,\n    certificateSha256: betaCertificate,\n    checkedAt: \"2026-11-26\",\n  },\n  hosting,\n};\nexport type BetaRelease = typeof betaRelease;\n\n// D015 authorizes a beta with physical acceptance pending. This is not a Gate B\n// waiver represented as a pass. Every identity/proof is bound to this one APK.\nexport function betaDownload(\n  release: BetaRelease = betaRelease,\n): string | null {\n  if (\n    !release ||\n    release.channel !== \"public-beta\" ||\n    release.downloadUrl !== betaUrl ||\n    release.tag !== betaTag\n  )\n    return null;\n  if (\n    Object.entries(betaIdentity).some(\n      ([key, value]) =>\n        JSON.stringify((release as unknown as Record<string, unknown>)[key]) !==\n        JSON.stringify(value),\n    )\n  )\n    return null;\n  if (\n    release.gateA !== \"green-software-qualified\" ||\n    release.gateB !== \"pending-founder-hardware\" ||\n    release.sourceCommit !== betaSource ||\n    release.evidenceCommit !== betaEvidence\n  )\n    return null;\n  if (JSON.stringify(release.authorization) !== JSON.stringify(authorization))\n    return null;\n  const signature = release.signature,\n    proof = release.hosting;\n  if (\n    !signature ||\n    signature.sha256 !== betaIdentity.sha256 ||\n    signature.certificateSha256 !== betaCertificate ||\n    !Number.isFinite(Date.parse(signature.checkedAt))\n  )\n    return null;\n  if (\n    !proof ||\n    proof.tag !== betaTag ||\n    !Number.isSafeInteger(proof.releaseId) ||\n    proof.releaseId !== 459816753 ||\n    !Number.isSafeInteger(proof.assetId) ||\n    proof.assetId !== 797359226 ||\n    proof.hostedDigest !== `sha256:${betaIdentity.sha256}` ||\n    proof.hostedBytes !== betaIdentity.bytes ||\n    proof.completeAnonymousStream !== true ||\n    proof.httpStatus !== 200 ||\n    proof.publicHeadStatus !== 200 ||\n    proof.verificationMethod !== \"single-response-anonymous-stream\" ||\n    proof.payloadRequests !== 1 ||\n    proof.authentication !== false ||\n    proof.cookies !== false ||\n    proof.storedApkCopies !== 0 ||\n    proof.workflowRunId !== 45886454718 ||\n    proof.workflowCommit !== \"cc55ed979d2daf9e120c823a70f46cbabbfacd23\"\n  )\n    return null;\n  return recallDownload({\n    ...release,\n    publicDownloadApproved: true,\n    releaseGatesApproved: true,\n    publicQaAuthorization: null,\n    signatureVerification: signature,\n    assetVerification: proof as RecallRelease[\"assetVerification\"],\n  } as RecallRelease).href;\n}\n",
+  "verification": {
+    "url": "https://github.com/Wumbologist-1/recall-android-releases/releases/download/v0.7.0-beta.30/recall-0.7.0-first-impression-build30-e476f24-qa-arm64-x86_64.apk",
+    "bytes": 568268917,
+    "sha256": "ff41f4da4e088d6be11482cbc89b1aeee68bee5e7c09aefa8bc39ffba9081138",
+    "checkedAt": "2026-11-26T19:49:32Z",
+    "httpStatus": 200,
+    "publicHeadStatus": 200,
+    "completeAnonymousStream": true,
+    "authentication": false,
+    "cookies": false,
+    "payloadRequests": 1,
+    "storedApkCopies": 0,
+    "verificationMethod": "single-response-anonymous-stream",
+    "seconds": 13.56,
+    "filename": "recall-0.7.0-first-impression-build30-e476f24-qa-arm64-x86_64.apk",
+    "version": "0.7.0-qa",
+    "build": 30,
+    "access": "public",
+    "releaseId": 459816753,
+    "assetId": 797359226,
+    "tag": "v0.7.0-beta.30",
+    "hostedDigest": "sha256:ff41f4da4e088d6be11482cbc89b1aeee68bee5e7c09aefa8bc39ffba9081138",
+    "hostedBytes": 568268917,
+    "workflowRunId": 45886454718,
+    "workflowCommit": "cc55ed979d2daf9e120c823a70f46cbabbfacd23",
+    "workflowUrl": "https://github.com/Wumbologist-1/recall-android-releases/actions/runs/45886454718"
+  },
+  "supersededByDirective": "017; Build30 assets and prior evidence retained"
+}

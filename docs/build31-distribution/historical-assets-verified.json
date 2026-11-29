@@ -1,0 +1,56 @@
+{
+  "checkedAt": "2026-11-29T21:23:52.895361+00:00",
+  "passed": true,
+  "historical": [
+    {
+      "tag": "v0.7.0-qa.29",
+      "releaseId": 453448304,
+      "assetsUnchanged": 3
+    },
+    {
+      "tag": "v0.7.0-qa.28",
+      "releaseId": 446611338,
+      "assetsUnchanged": 2
+    },
+    {
+      "tag": "v0.7.0-qa.27",
+      "releaseId": 443635280,
+      "assetsUnchanged": 2
+    },
+    {
+      "tag": "v0.7.0-beta.30",
+      "releaseId": 459816753,
+      "assetsUnchanged": 2
+    },
+    {
+      "tag": "v0.6.0-qa.6",
+      "releaseId": 429138006,
+      "assetsUnchanged": 2
+    },
+    {
+      "tag": "v0.5.0-qa.5",
+      "releaseId": 427217061,
+      "assetsUnchanged": 2
+    },
+    {
+      "tag": "recall-platinum-models-v1",
+      "releaseId": 442176054,
+      "assetsUnchanged": 10
+    },
+    {
+      "tag": "v0.7.0-beta.30",
+      "releaseId": 459816753,
+      "apkAssetId": 797359226,
+      "bytes": 568268917,
+      "sha256": "sha256:ff41f4da4e088d6be11482cbc89b1aeee68bee5e7c09aefa8bc39ffba9081138",
+      "preserved": true
+    }
+  ],
+  "currentAnonymousHead": {
+    "status": 200,
+    "bytes": 568318854,
+    "authentication": false,
+    "cookies": false,
+    "payloadDownloaded": false
+  }
+}

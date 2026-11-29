@@ -1,0 +1,18 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Recall Internal QA, OU=QA Only, O=Ladimus Engineering
+V2 Signer: certificate SHA-256 digest: e28c77cccb4d589fb1963f5159bd9b42fad66637532129d840edd8ecebcd42d5
+V2 Signer: certificate SHA-1 digest: 42e8af006a09735dfd846235f793d128141dfbb2
+V2 Signer: certificate MD5 digest: 4893f425686f077812ab28a0b213db35
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 3072
+V2 Signer: public key SHA-256 digest: d6ce9ed7ce44e61f8c34df77dc584b3a0ffc67ac3c1b0f7d4497081806d05bdd
+V2 Signer: public key SHA-1 digest: c4f0f077f263bfacbe36c57feacc67a51c102936
+V2 Signer: public key MD5 digest: d62ca1fdc3dbb3f07232f493ba59bc33

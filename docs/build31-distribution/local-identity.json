@@ -1,0 +1,33 @@
+{
+  "artifact": {
+    "path": "C:\\Users\\luist\\Documents\\Codex\\2026-11-26\\directive-016-frictionless\\outputs\\releases\\build31\\recall-0.7.0-frictionless-build31-459b4ec-qa-arm64-x86_64.apk",
+    "name": "recall-0.7.0-frictionless-build31-459b4ec-qa-arm64-x86_64.apk",
+    "bytes": 568318854,
+    "sha256": "69c7fe9ee0d5c9ff48312e314bfee3c62cb84c3bc242acf4564e80d863889d0b",
+    "package": "engineering.ladimus.recall.qa.ascension",
+    "versionCode": 31,
+    "versionName": "0.7.0-qa",
+    "minSdk": 24,
+    "targetSdk": 36,
+    "compileSdk": 37,
+    "abis": [
+      "arm64-v8a",
+      "x86_64"
+    ],
+    "signingCertificateSha256": "e28c77cccb4d589fb1963f5159bd9b42fad66637532129d840edd8ecebcd42d5",
+    "signatureScheme": "APK Signature Scheme v2",
+    "nativeLibraries": 56,
+    "elf16KiB": true,
+    "zipAlignment16KiB": true
+  },
+  "localSha256": "69c7fe9ee0d5c9ff48312e314bfee3c62cb84c3bc242acf4564e80d863889d0b",
+  "compatiblePriorBetaCertificate": "e28c77cccb4d589fb1963f5159bd9b42fad66637532129d840edd8ecebcd42d5",
+  "manifestPath": "C:\\Users\\luist\\Documents\\Codex\\2026-11-26\\directive-016-frictionless\\FINAL-ARTIFACT-MANIFEST.json",
+  "productSource": "459b4ecf3f185975c0e6a09c1da1586e23a82343",
+  "qaSource": "29cb2fd3cbf510b3747a7786f402b9e03a9e1b1c",
+  "evidenceCommit": "cba5a60e82a6ca4492bc0bbd8b89ad45aa82bebd",
+  "gateA": "GREEN",
+  "gateB": "PENDING",
+  "verifiedAt": "2026-11-29",
+  "canonicalFileUnmodified": true
+}

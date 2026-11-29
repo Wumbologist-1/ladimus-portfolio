@@ -1,0 +1,4 @@
+package: name='engineering.ladimus.recall.qa.ascension' versionCode='31' versionName='0.7.0-qa' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+minSdkVersion:'24'
+targetSdkVersion:'36'
+native-code: 'arm64-v8a' 'x86_64'

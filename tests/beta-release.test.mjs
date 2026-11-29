@@ -41,11 +41,11 @@ const data = load("src/features/recall/beta-release.ts", {
 });
 const { betaRelease, betaDownload, betaUrl } = data;
 const copy = () => structuredClone(betaRelease);
-test("only exact authorized Build30 is a public beta while Gate B stays pending", () => {
+test("only exact authorized Build31 is a public beta while Gate B stays pending", () => {
   assert.equal(betaDownload(), betaUrl);
   assert.equal(betaRelease.gateB, "pending-founder-hardware");
-  assert.equal(betaRelease.authorization.directive, "015");
-  assert.equal(betaRelease.build, 30);
+  assert.equal(betaRelease.authorization.directive, "017");
+  assert.equal(betaRelease.build, 31);
   assert.equal(hosting.completeAnonymousStream, true);
   assert.equal(hosting.hostedDigest, "sha256:" + betaRelease.sha256);
 });
@@ -65,11 +65,12 @@ for (const [key, value] of [
   ["gateB", "passed"],
   ["sourceCommit", "b".repeat(40)],
   ["evidenceCommit", "b".repeat(40)],
+  ["qaSourceCommit", "b".repeat(40)],
   ["authorization", null],
   ["hosting", null],
   ["signature", null],
 ])
-  test("Build30 substitution fails closed: " + key, () =>
+  test("Build31 substitution fails closed: " + key, () =>
     assert.equal(betaDownload({ ...copy(), [key]: value }), null),
   );
 for (const [key, value] of [
@@ -96,6 +97,7 @@ for (const [key, value] of [
   ["storedApkCopies", 1],
   ["workflowRunId", 1],
   ["workflowCommit", "wrong"],
+  ["workflowConclusion", "failure"],
   ["releaseId", 459816754],
   ["assetId", 797359227],
 ])
@@ -119,7 +121,7 @@ for (const [key, value] of [
       null,
     ),
   );
-for (const key of ["directive", "date", "version", "build", "sha256", "scope"])
+for (const key of ["directive", "date", "version", "build", "sha256", "scope", "phase"])
   test("identity-bound beta authorization cannot be altered: " + key, () =>
     assert.equal(
       betaDownload({
@@ -132,7 +134,7 @@ for (const key of ["directive", "date", "version", "build", "sha256", "scope"])
 const historical = load("src/features/recall/continuum-release.ts", {
   "./release": { recallDownload },
 });
-test("Build29 remains available but cannot authorize Build30", () => {
+test("Build29 remains available but cannot authorize Build31", () => {
   assert.ok(historical.continuumDownload());
   assert.equal(betaDownload(historical.continuumRelease), null);
   assert.equal(
@@ -156,6 +158,7 @@ const theme = load("src/features/recall/beta-themes.tsx", {
 const profile = load("src/config/site.ts");
 const feedback = load("src/features/recall/beta-feedback.tsx", {
   "@/config/site": profile,
+  "./beta-release": data,
 });
 const stubs = {
   "next/image": { default: photo },
@@ -179,7 +182,10 @@ test("rendered launch page has direct verified CTA, real media, all chapters, gu
     "PUBLIC BETA",
     "Some things are too important",
     "Download Recall Beta for Android",
-    "home-core.webp",
+    "beta31/home.webp",
+    "save-attachment.webp",
+    "image-viewer.webp",
+    "Operation Frictionless",
     "search.webp",
     "vision.webp",
     "Ladimus Core",
@@ -191,9 +197,9 @@ test("rendered launch page has direct verified CTA, real media, all chapters, gu
     "Project Convergence",
     "Project Continuum",
     "First Impression",
-    "Public beta · Now open",
+    "Public beta · The opening",
     "How to Install",
-    "0.7.0-qa / 30",
+    "0.7.0-qa / 31",
     "Do not uninstall Recall or clear app data",
     "Gate B acceptance remains pending",
     "No GitHub account",
@@ -210,7 +216,7 @@ test("rendered launch page has direct verified CTA, real media, all chapters, gu
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g))
     assert.ok(ids.includes(id), id);
 });
-test("rendered page removes every Build30 APK link when verification fails", () => {
+test("rendered page removes every Build31 APK link when verification fails", () => {
   const disabled = load("src/app/projects/recall/page.tsx", {
     ...stubs,
     "@/features/recall/beta-release": { ...data, betaDownload: () => null },
@@ -228,7 +234,7 @@ test("feedback has the approved public address, useful optional template and no 
   const url = new URL(href);
   assert.equal(url.pathname, profile.profile.email);
   assert.match(url.searchParams.get("body"), /Device \/ Android version/);
-  assert.match(url.searchParams.get("body"), /Build 30/);
+  assert.match(url.searchParams.get("body"), /Build 31/);
   assert.match(url.searchParams.get("body"), /reproduction steps/);
   assert.ok(!html.includes("<form"));
   assert.ok(html.includes("Nothing is submitted by this page"));
@@ -262,4 +268,31 @@ test("SEO uses public beta identity, canonical path, approved icon and landscape
   assert.equal(page.metadata.twitter.card, "summary_large_image");
   assert.equal(page.metadata.openGraph.images[0].width, 1200);
   assert.match(page.metadata.icons.icon, /beta\/icon.png/);
+});
+
+test("Build30 historical proof cannot enable the current Build31 download", () => {
+  const old = JSON.parse(readFileSync("docs/build30-distribution/release-binding.json", "utf8"));
+  assert.equal(old.historicalOnly, true);
+  assert.equal(betaDownload({...copy(), hosting: old.verification}), null);
+  assert.equal(betaDownload({...copy(), build: 30}), null);
+});
+test("every mandatory hosting proof field must be present", () => {
+  for (const key of Object.keys(hosting)) {
+    if (["seconds", "workflowUrl"].includes(key)) continue;
+    const proof = {...hosting}; delete proof[key];
+    assert.equal(betaDownload({...copy(), hosting: proof}), null, key);
+  }
+});
+test("Build31 media remains bound to authentic captures and the exact APK", () => {
+  const proof = JSON.parse(readFileSync("docs/recall-build31-media.json", "utf8"));
+  assert.equal(proof.apkSha256, betaRelease.sha256);
+  assert.equal(proof.flagSecurePreserved, true);
+  assert.equal(proof.records.length, 6);
+  for (const record of proof.records) {
+    const bytes = readFileSync("public/images/recall/beta31/" + record.file);
+    assert.equal(createHash("sha256").update(bytes).digest("hex"), record.sha256);
+    assert.equal(bytes.length, record.bytes);
+    assert.ok(bytes.length < 500000);
+    assert.ok(record.sourceSha256 && record.category);
+  }
 });

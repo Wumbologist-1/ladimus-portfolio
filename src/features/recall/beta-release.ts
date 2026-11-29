@@ -3,27 +3,29 @@ import hosting from "./beta-verification.json";
 
 export const betaIdentity = {
   version: "0.7.0-qa",
-  build: 30,
+  build: 31,
   platform: "android",
-  filename: "recall-0.7.0-first-impression-build30-e476f24-qa-arm64-x86_64.apk",
-  bytes: 568268917,
-  sha256: "ff41f4da4e088d6be11482cbc89b1aeee68bee5e7c09aefa8bc39ffba9081138",
+  filename: "recall-0.7.0-frictionless-build31-459b4ec-qa-arm64-x86_64.apk",
+  bytes: 568318854,
+  sha256: "69c7fe9ee0d5c9ff48312e314bfee3c62cb84c3bc242acf4564e80d863889d0b",
   minAndroid: "7.0",
   architectures: ["arm64-v8a", "x86_64"],
 } as const;
-export const betaTag = "v0.7.0-beta.30";
+export const betaTag = "v0.7.0-beta.31";
 export const betaUrl = `https://github.com/Wumbologist-1/recall-android-releases/releases/download/${betaTag}/${betaIdentity.filename}`;
 export const betaCertificate =
   "e28c77cccb4d589fb1963f5159bd9b42fad66637532129d840edd8ecebcd42d5";
-export const betaSource = "e476f245f0f039fd24ce66f51ab280f4069df867";
-export const betaEvidence = "1d41abfa526741936398606d1b2e49c703c73df2";
+export const betaSource = "459b4ecf3f185975c0e6a09c1da1586e23a82343";
+export const betaEvidence = "cba5a60e82a6ca4492bc0bbd8b89ad45aa82bebd";
+export const betaQaSource = "29cb2fd3cbf510b3747a7786f402b9e03a9e1b1c";
 const authorization = {
-  directive: "015",
-  date: "2026-11-26",
-  build: 30,
+  directive: "017",
+  date: "2026-11-29",
+  build: 31,
   version: betaIdentity.version,
   sha256: betaIdentity.sha256,
   scope: "public-android-beta",
+  phase: "pre-announcement",
 } as const;
 export const betaRelease = {
   ...betaIdentity,
@@ -33,18 +35,19 @@ export const betaRelease = {
   gateB: "pending-founder-hardware",
   sourceCommit: betaSource,
   evidenceCommit: betaEvidence,
+  qaSourceCommit: betaQaSource,
   tag: betaTag,
   authorization,
   signature: {
     sha256: betaIdentity.sha256,
     certificateSha256: betaCertificate,
-    checkedAt: "2026-11-26",
+    checkedAt: "2026-11-29",
   },
   hosting,
 };
 export type BetaRelease = typeof betaRelease;
 
-// D015 authorizes a beta with physical acceptance pending. This is not a Gate B
+// D017 authorizes a beta with physical acceptance pending. This is not a Gate B
 // waiver represented as a pass. Every identity/proof is bound to this one APK.
 export function betaDownload(
   release: BetaRelease = betaRelease,
@@ -68,7 +71,8 @@ export function betaDownload(
     release.gateA !== "green-software-qualified" ||
     release.gateB !== "pending-founder-hardware" ||
     release.sourceCommit !== betaSource ||
-    release.evidenceCommit !== betaEvidence
+    release.evidenceCommit !== betaEvidence ||
+    release.qaSourceCommit !== betaQaSource
   )
     return null;
   if (JSON.stringify(release.authorization) !== JSON.stringify(authorization))
@@ -86,9 +90,9 @@ export function betaDownload(
     !proof ||
     proof.tag !== betaTag ||
     !Number.isSafeInteger(proof.releaseId) ||
-    proof.releaseId !== 459816753 ||
+    proof.releaseId !== 462664330 ||
     !Number.isSafeInteger(proof.assetId) ||
-    proof.assetId !== 797359226 ||
+    proof.assetId !== 809874577 ||
     proof.hostedDigest !== `sha256:${betaIdentity.sha256}` ||
     proof.hostedBytes !== betaIdentity.bytes ||
     proof.completeAnonymousStream !== true ||
@@ -99,8 +103,9 @@ export function betaDownload(
     proof.authentication !== false ||
     proof.cookies !== false ||
     proof.storedApkCopies !== 0 ||
-    proof.workflowRunId !== 45886454718 ||
-    proof.workflowCommit !== "cc55ed979d2daf9e120c823a70f46cbabbfacd23"
+    proof.workflowRunId !== 46310322505 ||
+    proof.workflowCommit !== "1e97c79b65d13448888819e2efb254e2bd11cae4" ||
+    proof.workflowConclusion !== "success"
   )
     return null;
   return recallDownload({

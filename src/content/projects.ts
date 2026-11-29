@@ -22,7 +22,7 @@ export const askLadimus = {
 } as const satisfies Project;
 export const recall = {
   slug: "recall", visual: "recall", title: "Recall",
-  summary: "Your private second memory for Android. Recall’s public beta brings compact Home, intelligent Search, optional on-device Vision and four distinct atmospheres. Keep what matters. Find it when it matters.",
+  summary: "Your private second memory for Android. Build 31 brings effortless notes, links and photographs, visual Search, a full-screen image viewer, optional on-device Vision and four distinct atmospheres. Keep what matters. Find it when it matters.",
   category: "Consumer Software / On-Device AI", technologies: ["Android", "React Native", "Kotlin", "C++ / JNI", "llama.cpp", "SQLCipher"],
   themes: ["Android engineering", "Offline AI", "Encrypted local storage", "Local image understanding", "Multimodal retrieval"],
   status: "public-beta", featured: true, detailUrl: "/projects/recall",

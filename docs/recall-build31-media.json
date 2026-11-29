@@ -1,0 +1,94 @@
+{
+  "build": 31,
+  "apkSha256": "69c7fe9ee0d5c9ff48312e314bfee3c62cb84c3bc242acf4564e80d863889d0b",
+  "productSource": "459b4ecf3f185975c0e6a09c1da1586e23a82343",
+  "qaSource": "29cb2fd3cbf510b3747a7786f402b9e03a9e1b1c",
+  "flagSecurePreserved": true,
+  "method": "Separate authorized QA View.draw probe of installed exact signed APK; normal device/vault authentication; no production security change",
+  "fixtures": {
+    "photoSha256": "bcd2d0cf8657fd5dcc2c4bf69d44cd9c1d964ba7eba8495f99cdd84ef7062d06",
+    "ticketSha256": "96e18070336cd3c5c4f4158d276d311f28bd6b6c20b41bad8a6674647840ab62",
+    "personalContent": false
+  },
+  "disclosure": "Static frames do not prove gestures. Viewer behavior relies on qualified Android evidence. Search screenshot demonstrates a saved-caption match. Build30 theme, Vision, queue and Settings media retain original provenance.",
+  "records": [
+    {
+      "file": "home.webp",
+      "bytes": 79828,
+      "sha256": "9eaf970f1f9293d7d1f2073f2af8df3879bdd2000bb54ce5813dde1d82f15c38",
+      "sourceFile": "home.png",
+      "sourceSha256": "4cedb8090b61c981386b90ce5d08ed50d2d2c3186add0227e4001fa885b5949f",
+      "sourceBytes": 1362158,
+      "sourceDimensions": [
+        1080,
+        2400
+      ],
+      "category": "authentic signed Build31 UI with approved synthetic fixtures",
+      "transform": "resize to 720px width; WebP quality84; no UI alteration"
+    },
+    {
+      "file": "save-composer.webp",
+      "bytes": 86476,
+      "sha256": "ebe9cf38f5bc97ab43862b90b7d0ea4a24dcba6575af0865b5ea857189e3cfab",
+      "sourceFile": "save-composer.png",
+      "sourceSha256": "715d05f5a6ebb23d610656e84d1c0c8efa354dfbc94cc03ea778967753e095d8",
+      "sourceBytes": 2048997,
+      "sourceDimensions": [
+        1080,
+        2400
+      ],
+      "category": "authentic signed Build31 UI with approved synthetic fixtures",
+      "transform": "resize to 720px width; WebP quality84; no UI alteration"
+    },
+    {
+      "file": "save-attachment.webp",
+      "bytes": 106414,
+      "sha256": "73bc60540695a6f36d104bf30bb37c954516f3ba435b9e0a6aed7ad578842c73",
+      "sourceFile": "save-attachment.png",
+      "sourceSha256": "f0b910759bec116750b0bda2cbcd3e66617f9628d64638c6cf7748f169e49d68",
+      "sourceBytes": 2188679,
+      "sourceDimensions": [
+        1080,
+        2400
+      ],
+      "category": "authentic signed Build31 UI with approved synthetic fixtures",
+      "transform": "resize to 720px width; WebP quality84; no UI alteration"
+    },
+    {
+      "file": "search.webp",
+      "bytes": 62612,
+      "sha256": "976a4e8da387ed3f49c2aab4f434e8fdda0a8ec293ab617280537b032d39563a",
+      "sourceFile": "search.png",
+      "sourceSha256": "e7e2f0f23add415c357925a7f9eb22d84d8505801d3c202b86d866936b962969",
+      "sourceBytes": 1223056,
+      "sourceDimensions": [
+        1080,
+        2400
+      ],
+      "category": "authentic signed Build31 UI with approved synthetic fixtures",
+      "transform": "resize to 720px width; WebP quality84; no UI alteration"
+    },
+    {
+      "file": "image-viewer.webp",
+      "bytes": 109334,
+      "sha256": "42a7c995a0c27a19f7b4f56004be648f27b60a7507faac1920c201633f215e58",
+      "sourceFile": "image-viewer.png",
+      "sourceSha256": "11e613b3700babe51f3be9bd22fa724a000f94cca703b1fdeb386b775e5cd2df",
+      "sourceBytes": 1742825,
+      "sourceDimensions": [
+        1080,
+        2400
+      ],
+      "category": "authentic signed Build31 UI with approved synthetic fixtures",
+      "transform": "resize to 720px width; WebP quality84; no UI alteration"
+    },
+    {
+      "file": "social.png",
+      "bytes": 225063,
+      "sha256": "2ca219164fe28e3774443a4ea578d3f4cd4702226ba00a39e6d063c174a7ab17",
+      "sourceSha256": "4cedb8090b61c981386b90ce5d08ed50d2d2c3186add0227e4001fa885b5949f",
+      "category": "decorative composition of authentic Build31 Home, approved official icon and typography; not captured hardware",
+      "iconSha256": "e327e587f5ba4866bc43b7b9ca938700e1a286b84cfa731948da47a5aa79d936"
+    }
+  ]
+}

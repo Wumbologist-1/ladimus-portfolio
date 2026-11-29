@@ -20,7 +20,7 @@ import {
 import styles from "@/features/recall/beta.module.css";
 const title = "Recall by Ladimus — Public Android Beta";
 const description =
-  "Some things are too important to forget. Your private second memory for notes, photos, screenshots and links. Explore Build 30, intelligent Search and optional on-device AI. Download the Android beta.";
+  "Some things are too important to forget. Your private second memory for notes, photos, screenshots and links. Explore Build 31: effortless saving, large photographs, visual Search and optional on-device AI. Download the Android beta.";
 export const metadata: Metadata = {
   title,
   description,
@@ -37,10 +37,10 @@ export const metadata: Metadata = {
     url: "/projects/recall",
     images: [
       {
-        url: "/images/recall/beta/social.png",
+        url: "/images/recall/beta31/social.png",
         width: 1200,
         height: 630,
-        alt: "Official Recall public beta icon and authentic synthetic Build 30 Home in a decorative composition.",
+        alt: "Official Recall public beta icon and authentic synthetic Build 31 Home in a decorative composition.",
       },
     ],
   },
@@ -48,7 +48,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title,
     description,
-    images: ["/images/recall/beta/social.png"],
+    images: ["/images/recall/beta31/social.png"],
   },
 };
 const chapters = [
@@ -93,24 +93,31 @@ const chapters = [
     "Compact Home, meaningful previews, simpler Settings, refined accessibility and the official Emerald Memory Vault icon.",
   ],
   [
-    "Public beta · Now open",
+    "Public beta · The opening",
     "The next chapter includes you.",
     "Recall opens to its first public beta audience. Try it, tell us what works and help shape what comes next.",
+  ],
+  [
+    "Operation Frictionless · Build 31",
+    "Saving should feel this simple.",
+    "We removed unnecessary limits on large photographs, brought notes, links and images into one Save experience, and made visual Search and full-screen viewing more natural. The current public beta is ready for you to explore.",
   ],
 ];
 function Phone({
   file,
   alt,
   hero = false,
+  current = false,
 }: {
   file: string;
   alt: string;
   hero?: boolean;
+  current?: boolean;
 }) {
   return (
     <div className={styles.phone}>
       <Image
-        src={`/images/recall/beta/${file}.webp`}
+        src={`/images/recall/${current ? "beta31" : "beta"}/${file}.webp`}
         width={720}
         height={1600}
         alt={alt}
@@ -174,7 +181,7 @@ export default function RecallPage() {
               </a>
             </div>
             <p id="beta-summary" className={styles.caption}>
-              Build 30 · Android 7.0+ · ARM64 / x86_64 · 568.3 MB APK
+              Build 31 · Android 7.0+ · ARM64 / x86_64 · 568.3 MB APK
               <br />
               Early access is here. Help shape the next chapter of Recall.
             </p>
@@ -185,12 +192,13 @@ export default function RecallPage() {
           <figure className={styles.heroVisual}>
             <span className={styles.orbit} aria-hidden="true" />
             <Phone
-              file="home-core"
+              file="home"
+              current
               hero
-              alt="Actual Build 30 Home with Search, ticket thumbnails, contextual previews, a link and a note. Synthetic QA fixture."
+              alt="Actual Build 31 Home with recent synthetic memories, image thumbnails, notes and links."
             />
             <figcaption className={styles.caption}>
-              Build 30 Home · Synthetic fixture render
+              Build 31 Home · Synthetic fixture render
               <br />
               Real interface. No personal memories.
             </figcaption>
@@ -222,51 +230,28 @@ export default function RecallPage() {
           </p>
         </div>
       </Section>
-      <Section
-        id="inside"
-        aria-labelledby="home-heading"
-        className={styles.homeSection}
-      >
+      <Section id="inside" aria-labelledby="save-heading" className={styles.homeSection}>
         <div className={styles.featureGrid}>
           <figure className={styles.homeVisual}>
-            <Phone
-              file="home-core"
-              alt="Build 30 compact Home with image thumbnails, evidence-based previews, saved notes and links. Synthetic data."
-            />
-            <figcaption className={styles.caption}>
-              Actual Build 30 interface · Synthetic QA render
-            </figcaption>
+            <Phone current file="save-attachment" alt="Actual Build 31 universal Save composer with an attached synthetic photograph and a caption." />
+            <figcaption className={styles.caption}>Build 31 · Real Save composer · Synthetic photograph</figcaption>
           </figure>
           <div className={styles.featureCopy}>
-            <p className={styles.eyebrow}>01 / EVERYTHING AT A GLANCE</p>
-            <h2 id="home-heading">
-              Your memories,
-              <br />
-              <em>beautifully organized.</em>
-            </h2>
-            <p>
-              A familiar, compact list that puts your saved information in
-              sight. Recognizable thumbnails. Short, useful previews. Your
-              recent notes and links, ready to open.
-            </p>
+            <p className={styles.eyebrow}>01 / SAVE SOMETHING THAT MATTERS</p>
+            <h2 id="save-heading">Saving memories should be <em>effortless.</em></h2>
+            <p>Type something. Paste a link. Attach a photograph. Recall takes care of the rest.</p>
             <ul className={styles.featureList}>
-              <li>
-                <strong>See what you saved.</strong> Thumbnails stay linked to
-                the correct originals.
-              </li>
-              <li>
-                <strong>Pick up the context.</strong> Previews draw from saved
-                evidence and available interpretations.
-              </li>
-              <li>
-                <strong>Go straight there.</strong> Open a memory from its row,
-                or reach Search in one tap.
-              </li>
+              <li><strong><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="m8 12 6-6a3 3 0 0 1 4 4l-8 8a5 5 0 0 1-7-7l9-9M6 14l8-8" /></svg> One place to Save.</strong> Use Attach images for one photograph or a batch; each keeps its own original and Search identity. Notes and standalone links are recognized automatically, without a content-type selector.</li>
+              <li><strong>Your words give it meaning.</strong> Add an optional caption. Choose whether to use local AI descriptions, then approve, edit or reject them.</li>
+              <li><strong>Right there on Home.</strong> Compact rows, recognizable thumbnails and evidence-based previews put recent memories within reach. Scrolling never starts expensive inference.</li>
             </ul>
-            <p className={styles.caption}>
-              Scrolling Home never starts expensive AI inference. Your edits and
-              rejected interpretations control what appears.
-            </p>
+            <h3>Your camera roll belongs in your memories.</h3>
+            <p>Preserve large photographs at their original quality in encrypted storage. Recall creates bounded previews for display and analysis without replacing the saved original.</p>
+            <p className={styles.caption}>Formats and previews depend on Android and the device. HEIC/AVIF preview or AI support can vary; import still has safety and resource limits.</p>
+            <details className={styles.disclosure}>
+              <summary>Start with a blank canvas</summary>
+              <Phone current file="save-composer" alt="Actual Build 31 empty Save composer: type, paste or attach." />
+            </details>
           </div>
         </div>
       </Section>
@@ -279,11 +264,11 @@ export default function RecallPage() {
           <div className={styles.featureCopy}>
             <p className={styles.eyebrow}>02 / SEARCH NATURALLY</p>
             <h2 id="search-heading">
-              Find it the way
+              See what you were
               <br />
-              <em>you remember it.</em>
+              <em>looking for.</em>
             </h2>
-            <p className={styles.query}>“That photo of the red bicycle.”</p>
+            <p className={styles.query}>“Afternoon ride”</p>
             <p>
               You don’t always remember a filename. Search can bring together
               saved text, screenshot OCR, semantic matches, Vision descriptions
@@ -301,13 +286,29 @@ export default function RecallPage() {
           </div>
           <figure className={styles.screenFigure}>
             <Phone
+              current
               file="search"
-              alt="Actual Build 30 unified Search for red bicycle, finding a synthetic child and bicycle photograph with a provisional AI review label."
+              alt="Actual Build 31 Search showing a synthetic photograph thumbnail and its saved caption."
             />
             <figcaption className={styles.caption}>
-              Actual Build 30 Search · Synthetic fixture render
+              Build 31 Search · Synthetic fixture · Saved-caption match
             </figcaption>
           </figure>
+        </div>
+      </Section>
+      <Section id="viewer" aria-labelledby="viewer-heading" className={styles.homeSection}>
+        <div className={styles.featureGrid}>
+          <figure className={styles.screenFigure}>
+            <Phone current file="image-viewer" alt="Actual Build 31 full-screen viewer displaying the original approved synthetic bicycle photograph." />
+            <figcaption className={styles.caption}>Build 31 original viewer · Synthetic photograph</figcaption>
+          </figure>
+          <div className={styles.featureCopy}>
+            <p className={styles.eyebrow}>A CLOSER LOOK</p>
+            <h2 id="viewer-heading">Every detail, <em>right where you left it.</em></h2>
+            <p>Open a saved photograph full screen. Pinch to zoom, double tap to enlarge or reset, and drag to pan. Portrait or landscape, your original remains preserved and protected by vault access.</p>
+            <p>Go back to the memory for image details and AI review. The description can change; the original stays yours.</p>
+            <p className={styles.caption}>This is a static capture of the real viewer. Gesture behavior is covered by qualified Android testing; the screenshot does not demonstrate a live gesture. Physical Fold 7 acceptance remains pending.</p>
+          </div>
         </div>
       </Section>
       <Section
@@ -593,7 +594,7 @@ export default function RecallPage() {
             </a>
           </div>
           <p className={styles.caption}>
-            Public Android Beta · Build 30 · 568,268,917 bytes (568.3 MB / 542.0
+            Public Android Beta · Build 31 · 568,318,854 bytes (568.3 MB / 542.0
             MiB)
             <br />
             Direct APK from the official Ladimus GitHub release channel. No
@@ -605,13 +606,13 @@ export default function RecallPage() {
           <h3>From download to your first memory.</h3>
           <ol>
             <li>
-              <strong>Download the official Build 30 APK.</strong> Use the
+              <strong>Download the official Build 31 APK.</strong> Use the
               button on this page. Android 7.0+ (API 24), ARM64 or x86_64; allow
               room for the 568.3 MB download and installation.
             </li>
             <li>
               <strong>Open the downloaded file.</strong> Use your browser’s
-              download list or Android Files. Keep Play Protect enabled. Allow
+              download list or Android Files. Keep Play Protect enabled; you may see installation-source or Play Protect prompts. Allow
               installation from your chosen source only when Android prompts;
               you can turn that permission off afterward.
             </li>
@@ -666,7 +667,7 @@ export default function RecallPage() {
               AI can be inaccurate. Advanced capabilities depend on installed
               models, resources and Android version. Native model search
               currently scans up to 500 indexed memories; optional pixel
-              indexing may be slow initially. Unrestricted conversational
+              indexing can take several minutes the first time. HEIC/AVIF previews and AI support vary by device. Unrestricted conversational
               answers and image chat remain disabled.
             </p>
             <p>
@@ -680,10 +681,10 @@ export default function RecallPage() {
             </p>
           </details>
           <details className={styles.disclosure}>
-            <summary>Exact Build 30 identity &amp; verified download</summary>
+            <summary>Exact Build 31 identity &amp; verified download</summary>
             <dl className={styles.identity}>
               <dt>Version / build</dt>
-              <dd>0.7.0-qa / 30 · public beta distribution</dd>
+              <dd>0.7.0-qa / 31 · public beta distribution</dd>
               <dt>Package</dt>
               <dd>engineering.ladimus.recall.qa.ascension</dd>
               <dt>APK</dt>
@@ -693,7 +694,7 @@ export default function RecallPage() {
                 <code>{betaIdentity.sha256}</code>
               </dd>
               <dt>Bytes</dt>
-              <dd>568268917</dd>
+              <dd>{betaIdentity.bytes}</dd>
               <dt>Signing certificate SHA-256</dt>
               <dd>
                 <code>{betaCertificate}</code>
@@ -712,7 +713,7 @@ export default function RecallPage() {
             <p>
               The exact signed APK is unchanged. Download availability requires
               a matching local signature, GitHub asset size/digest, explicit
-              Directive 015 authorization and complete anonymous streamed
+              Directive 017 authorization and complete anonymous streamed
               checksum verification. Identity verification is not
               physical-device acceptance.
             </p>
@@ -725,16 +726,16 @@ export default function RecallPage() {
           <details className={styles.disclosure}>
             <summary>Historical reference &amp; visual provenance</summary>
             <p>
-              Build 29 remains a historical QA artifact.{" "}
+              <a href="https://github.com/Wumbologist-1/recall-android-releases/releases/tag/v0.7.0-beta.30">Build 30 release history</a> remains preserved. Build 29 remains a historical QA artifact.{" "}
               {historical && <a href={historical}>Historical Build 29 APK</a>} —
               availability is not a safe downgrade instruction. Earlier release
               records remain preserved.
             </p>
             <p>
-              Home and theme images are genuine Build 30 synthetic-fixture
+              Build 31 Home, Save, Search and viewer images are genuine renders of the exact signed qualified APK (459b4ec), using approved synthetic fixtures. No founder photographs are used. Theme images are genuine Build 30 synthetic-fixture
               renders from qualified source 9bd9a79. Final signed e476f24
               changes only three image-detail labels; Home and theme source is
-              unchanged. Search and Vision are fresh e476f24 renders. No
+              unchanged. Vision, queue and processing Settings are e476f24 renders. No
               personal vault content is shown. The separate authorized QA probe
               asserts FLAG_SECURE; production capture protection was never
               weakened. The process flow and phone framing are product

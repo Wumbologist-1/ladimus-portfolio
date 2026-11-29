@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { betaIdentity } from "./beta-release";
 import { profile } from "@/config/site";
 import styles from "./beta.module.css";
 
@@ -8,11 +9,11 @@ export function BetaFeedback() {
   const [device, setDevice] = useState("");
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState("");
-  const body = `Category: ${category}\nDevice / Android version (optional): ${device}\nApp version: Recall 0.7.0-qa / Build 30\n\nFeedback / reproduction steps:\n${message}\n\nPlease include only synthetic or redacted details. Attachments are optional; never send vault contents, private photos or passwords.`;
-  const fullHref = `mailto:${profile.email}?subject=${encodeURIComponent(`Recall Build 30 beta — ${category}`)}&body=${encodeURIComponent(body)}`;
+  const body = `Category: ${category}\nDevice / Android version (optional): ${device}\nApp version: Recall ${betaIdentity.version} / Build ${betaIdentity.build}\n\nFeedback / reproduction steps:\n${message}\n\nPlease include only synthetic or redacted details. Attachments are optional; never send vault contents, private photos or passwords.`;
+  const fullHref = `mailto:${profile.email}?subject=${encodeURIComponent(`Recall Build ${betaIdentity.build} beta — ${category}`)}&body=${encodeURIComponent(body)}`;
   const needsCopy = fullHref.length > 1800;
   const href = needsCopy
-    ? `mailto:${profile.email}?subject=${encodeURIComponent(`Recall Build 30 beta — ${category}`)}&body=${encodeURIComponent("Please paste your copied feedback here before sending.")}`
+    ? `mailto:${profile.email}?subject=${encodeURIComponent(`Recall Build ${betaIdentity.build} beta — ${category}`)}&body=${encodeURIComponent("Please paste your copied feedback here before sending.")}`
     : fullHref;
   return (
     <div className={styles.feedback}>
@@ -95,7 +96,7 @@ export function BetaFeedback() {
       <p className={styles.caption}>
         Or email{" "}
         <a
-          href={`mailto:${profile.email}?subject=Recall%20Build%2030%20beta%20feedback`}
+          href={`mailto:${profile.email}?subject=${encodeURIComponent(`Recall Build ${betaIdentity.build} beta feedback`)}`}
         >
           {profile.email}
         </a>
