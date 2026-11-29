@@ -1,0 +1,75 @@
+{
+  "passed": true,
+  "checkedAt": "2026-11-29T21:44:51.048947+00:00",
+  "url": "https://ladimus-portfolio.vercel.app/projects/recall",
+  "page": {
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "vercelCache": "HIT"
+  },
+  "htmlSha256": "1794ed461c83b968acf817c61128822e67a25fe804195df27047934a1e526fb3",
+  "activeBuild": 31,
+  "currentApkLinks": 2,
+  "apk": {
+    "url": "https://github.com/Wumbologist-1/recall-android-releases/releases/download/v0.7.0-beta.31/recall-0.7.0-frictionless-build31-459b4ec-qa-arm64-x86_64.apk",
+    "status": 200,
+    "bytes": 568318854,
+    "method": "HEAD",
+    "anonymous": true,
+    "payloadDownloaded": false,
+    "completeChecksumEvidence": "Existing verified full-stream run46310322505; not repeated"
+  },
+  "feedback": [
+    {
+      "address": "luis.tomassini.laddie@gmail.com",
+      "subject": "Recall Build 31 beta \u2014 General feedback",
+      "hasTemplate": true
+    },
+    {
+      "address": "luis.tomassini.laddie@gmail.com",
+      "subject": "Recall Build 31 beta feedback",
+      "hasTemplate": false
+    }
+  ],
+  "feedbackSent": false,
+  "media": [
+    {
+      "file": "home.webp",
+      "bytes": 79828,
+      "sha256": "9eaf970f1f9293d7d1f2073f2af8df3879bdd2000bb54ce5813dde1d82f15c38",
+      "matchesLocal": true
+    },
+    {
+      "file": "save-composer.webp",
+      "bytes": 86476,
+      "sha256": "ebe9cf38f5bc97ab43862b90b7d0ea4a24dcba6575af0865b5ea857189e3cfab",
+      "matchesLocal": true
+    },
+    {
+      "file": "save-attachment.webp",
+      "bytes": 106414,
+      "sha256": "73bc60540695a6f36d104bf30bb37c954516f3ba435b9e0a6aed7ad578842c73",
+      "matchesLocal": true
+    },
+    {
+      "file": "search.webp",
+      "bytes": 62612,
+      "sha256": "976a4e8da387ed3f49c2aab4f434e8fdda0a8ec293ab617280537b032d39563a",
+      "matchesLocal": true
+    },
+    {
+      "file": "image-viewer.webp",
+      "bytes": 109334,
+      "sha256": "42a7c995a0c27a19f7b4f56004be648f27b60a7507faac1920c201633f215e58",
+      "matchesLocal": true
+    },
+    {
+      "file": "social.png",
+      "bytes": 225063,
+      "sha256": "2ca219164fe28e3774443a4ea578d3f4cd4702226ba00a39e6d063c174a7ab17",
+      "matchesLocal": true
+    }
+  ],
+  "gateB": "pending-founder-hardware",
+  "announcementIssued": false
+}
